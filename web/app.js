@@ -435,11 +435,38 @@ async function loadStatus() {
   v.replaceChildren(el("h2", "", "수집 상태"), sum, list, note);
 }
 
+// '지금 수집' — 누르면 버튼이 '수집 중'으로 바뀌고, 새 수집 기록이 들어오면 목록을 자동으로 새로 불러온다.
+let collecting = false;
+function setCollectBtn(mode) {
+  const b = $("#collectBtn");
+  b.classList.toggle("busy", mode !== "idle");
+  b.disabled = mode !== "idle";
+  b.textContent = { idle: "지금 수집", sending: "요청 중…", running: "수집 중…" }[mode];
+}
 $("#collectBtn").addEventListener("click", async () => {
+  if (collecting) return;
+  collecting = true; setCollectBtn("sending");
+  const startedAt = Date.now();
   try {
     await api("/api/trigger", { method: "POST" });
-    toast("수집을 시작했어요. 3~5분 뒤 새로고침해 주세요.");
+    setCollectBtn("running");
+    toast("수집을 시작했어요. 끝나면 목록이 자동으로 새로고침돼요 (보통 3~5분).");
+    let seenNew = 0;
+    const poll = setInterval(async () => {
+      const s = await api("/api/status").catch(() => null);
+      const fresh = s && s.lastRun && new Date(s.lastRun).getTime() > startedAt;
+      if (fresh) seenNew += 1;
+      // 새 기록이 처음 보인 뒤 한 번 더 기다렸다가(채널들이 차례로 끝나므로) 마무리
+      if (seenNew >= 3 || Date.now() - startedAt > 10 * 60e3) {
+        clearInterval(poll); collecting = false; setCollectBtn("idle");
+        if (fresh) {
+          loadHeader(); state.tab === "status" ? loadStatus() : load();
+          toast("수집이 끝났어요. 목록을 새로 불러왔어요.");
+        } else toast("수집 결과가 아직 안 보여요. 잠시 뒤 새로고침해 주세요.");
+      }
+    }, 20000);
   } catch (e) {
+    collecting = false; setCollectBtn("idle");
     if (e.data?.actions) { if (confirm("버튼 연결이 아직 안 돼 있어요. GitHub에서 직접 실행할까요?")) window.open(e.data.actions, "_blank", "noopener"); }
     else alertErr(e);
   }
