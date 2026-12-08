@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-08 11:54",
+  "ran_at": "2026-12-08 14:56",
   "results": [
     {
       "id": "yna_rss_sports",
@@ -10,19 +10,19 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.yna.co.kr/rss/sports.xml",
-      "bytes": 96394,
+      "bytes": 97840,
       "items": 120,
-      "newest": "2026-12-08 11:21",
-      "oldest": "2026-12-06 10:17",
+      "newest": "2026-12-08 14:32",
+      "oldest": "2026-12-06 15:56",
       "fresh": true,
       "has_author": true,
-      "baseball_items": 23,
+      "baseball_items": 21,
       "samples": [
-        "'농구 황제' 조던, NBA 은퇴 선수 지원 기금에 263억원 기부",
-        "프로야구 KIA, 아시아 쿼터 시라카와와 총액 20만달러 재계약",
-        "광주 잔류냐, 이랜드 첫 승격이냐…K리그 승강PO 9일 킥오프"
+        "차두리 감독, K리그2 화성과 재계약…\"더 높은 곳 목표로\"",
+        "NBA '슈퍼스타' 커리, 복귀전서 원맨쇼…3점슛 9개·47점 폭발",
+        "인천 서재민, 11월 K리그 이달의 영플레이어 선정…시즌 두 번째"
       ],
-      "seconds": 1.7,
+      "seconds": 1.9,
       "result": "가능"
     },
     {
@@ -34,16 +34,16 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.yna.co.kr/sports/baseball",
-      "bytes": 205538,
+      "bytes": 205547,
       "items": 33,
       "links_matched": 33,
       "samples": [
+        "부산시, 북항에 4만석 규모 복합형 돔구장 건립 제안서 제출",
         "프로야구 KIA, 아시아 쿼터 시라카와와 총액 20만달러 재계약",
-        "프로야구 삼성, FA 내야수 전병우와 4년 최대 총액 14억원 계약",
-        "'대충 봐도 머리에 남는 삼성 라이온즈 상식' 출간"
+        "프로야구 삼성, FA 내야수 전병우와 4년 최대 총액 14억원 계약"
       ],
-      "page_text_chars": 24702,
-      "seconds": 1.1,
+      "page_text_chars": 24675,
+      "seconds": 0.7,
       "result": "가능"
     },
     {
@@ -55,19 +55,19 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.newsis.com/RSS/sports.xml",
-      "bytes": 223057,
-      "items": 62,
-      "newest": "2026-12-08 11:43",
+      "bytes": 237586,
+      "items": 67,
+      "newest": "2026-12-08 14:07",
       "oldest": "2026-12-07 05:57",
       "fresh": true,
       "has_author": true,
-      "baseball_items": 15,
+      "baseball_items": 17,
       "samples": [
-        "'최고의 별 가린다'…여자농구, 9일부터 올스타 팬 투표",
-        "길어지는 재계약 협상…김기동 감독 조건은 '적극적인 투자'",
-        "KIA, 아시아쿼터 선발 투수 시라카와와 최대 20만 달러에 재계약"
+        "'셔틀콕 여제' 안세영, 사상 첫 시즌 12승 도전…왕중왕전 출격",
+        "상무, 연맹이 직영…차기 시즌부터 '승격' 없이 K리그2 고정",
+        "마이클 조던, NBA 은퇴 선수 지원 기금에 264억원 기부"
       ],
-      "seconds": 1.1,
+      "seconds": 1.4,
       "result": "가능"
     },
     {
@@ -79,11 +79,11 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.newsis.com/sports/list/?cid=10500&scid=10501",
-      "bytes": 83194,
+      "bytes": 83088,
       "items": 0,
       "links_matched": 0,
       "samples": [],
-      "page_text_chars": 7590,
+      "page_text_chars": 7562,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
       "seconds": 0.4,
       "result": "내용 없음"
@@ -103,7 +103,7 @@
       "samples": [],
       "page_text_chars": 1549,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 2.2,
+      "seconds": 1.1,
       "result": "내용 없음"
     },
     {
@@ -115,16 +115,16 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.osen.co.kr/baseball",
-      "bytes": 55957,
-      "items": 22,
-      "links_matched": 26,
+      "bytes": 55968,
+      "items": 23,
+      "links_matched": 27,
       "samples": [
         "‘화끈하게 집안 단속’ KIA, 전상현 이어 김태군도 잡았다…3년 총액 25억원 “은퇴하는 날까지 최선 다하",
         "한화 팬들은 '14승 에이스' 잊은 적 없다…몇 번이고 무너져도 다시 일어서는 이유 \"공 하나라도, 그냥 다",
         "ML 파업인데 못 기다렸을까, 왜 LG는 ‘ERA 4점대, 11패’ 외인 투수와 재계약했을까 [OSEN=한용"
       ],
-      "page_text_chars": 5510,
-      "seconds": 2.1,
+      "page_text_chars": 5507,
+      "seconds": 2.0,
       "result": "가능"
     },
     {
@@ -136,16 +136,16 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.sportschosun.com/baseball/",
-      "bytes": 95269,
+      "bytes": 95046,
       "items": 20,
       "links_matched": 20,
       "samples": [
-        "왜 에이전트 없었나. 구자욱이 혼자 협상한 진짜 이유 → \"추천하지는 않습니다\"",
-        "[오피셜] '또 계약 터졌다' KIA 공격적 행보, 20만 달러 시라카와 재계약…\"챔필 마운드 다시 올라 기",
-        "\"잃어버린 윈터미팅, 이걸로 위안 삼아달라\", 역대 기념비적인 12월의 ML...'절반이 악성 거래'"
+        "이럴수가! \"약물 검사도 중단됐다\", 락아웃 기간 ML 선수들 금지 약물 무방비 노출 위험",
+        "노시환 빅리그行 무산 \"거액 베팅하기 부담 컸을 것\"…강정호 \"차라리 올해 안 간 게 다행→집중공략 당해 잠",
+        "원태인 조카도 \"안녕히 가세요\" 품격 보여줬는데…구자욱 \"눈치 그만봐\"→과도한 비난, 이제 그만둬야할 때"
       ],
-      "page_text_chars": 8499,
-      "seconds": 2.2,
+      "page_text_chars": 8373,
+      "seconds": 2.4,
       "result": "가능"
     },
     {
@@ -157,15 +157,15 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.spotvnews.co.kr/news/articleList.html?sc_section_code=S1N2&view_type=sm",
-      "bytes": 108287,
+      "bytes": 108303,
       "items": 26,
       "links_matched": 26,
       "samples": [
+        "'페덱 日 롯데 전격 이적' 한국 거쳐 일본 발판삼아 ML 컴백? \"美 복귀 가능성 여전히 열려 있다\" [스",
         "[오피셜] KIA 광폭 행보! 이번엔 亞 쿼터다!…전상현+김태군 계약→시라카와와 20만 달러 재계약 확정 [",
-        "\"우승하자\" 308억 게임체인저의 합류, 팬들 만큼 선수들도 기대만발 \"안 믿겼다, 무조건 3강\" [스포티비",
         "삼성 KS 우승 주역 마침내 결혼…국가대표 신부와 2년 열애 끝에 백년가약 \"누구보다 내 생활을 잘 이해하는"
       ],
-      "page_text_chars": 8160,
+      "page_text_chars": 8171,
       "seconds": 1.1,
       "result": "가능"
     },
@@ -178,15 +178,15 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.xportsnews.com/sports/baseball",
-      "bytes": 34224,
+      "bytes": 34081,
       "items": 24,
       "links_matched": 24,
       "samples": [
-        "[오피셜] 삼성, 전병우 4년 최대 14억 잔류 확정…\"3년 후 FA 계약 전혀 생각 못 했다\" 감격 202",
-        "'와' 한화, 36년 만에 새 역사 쓰나? 신인왕 포수 8일 GG 동반 수상 도전→'양강' 15년 독재 체제",
-        "\"오면 좋죠\" KIA 슈퍼스타의 공개 구애…\"창기 형과 같이 야구해보고 싶어요\" [청담동 현장] 2026.1"
+        "'원태인 스승' 오치아이, 日 롯데로 간다…\"투수진 재편과 전력 향상 기대\" 2026.12.08 14:53",
+        "롯데 떠난 뒤 우승반지+FA 계약까지!…명품조연 신화 전병우, 삼성서 모든 소원 이뤘다 2026.12.08 ",
+        "FA인데 \"여행 가 있다\"…'56억→25억' KIA 광폭 행보, 이 선수는 언제쯤 도장 찍을까 2026.12"
       ],
-      "page_text_chars": 2007,
+      "page_text_chars": 1970,
       "seconds": 1.4,
       "result": "가능"
     },
@@ -200,7 +200,7 @@
       "http_status": 502,
       "final_url": "https://isplus.com/rss",
       "bytes": 15,
-      "seconds": 1.4,
+      "seconds": 1.3,
       "result": "서버 오류"
     },
     {
@@ -225,15 +225,15 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.starnewskorea.com/sports/baseball",
-      "bytes": 165379,
-      "items": 13,
-      "links_matched": 13,
+      "bytes": 165384,
+      "items": 14,
+      "links_matched": 14,
       "samples": [
         "01 [오피셜] '드디어 전격 발표!' KIA 총액 81억 'FA 계약+비FA 신기록' 하루에 2건 공식발표",
-        "02 \"안녕하세요 구자욱입니다\" 삼성 아닌 SSG 소속으로 마침내 입 열었다! 이종열 단장·박진만 감독도 축",
-        "\"같이 야구도 해보고 싶다\" 45홈런 MVP 김도영도 바라는 FA 홍창기 KIA행, 출루왕에게 배우고 싶은 "
+        "02 \"같이 야구도 해보고 싶다\" 45홈런 MVP 김도영도 바라는 FA 홍창기 KIA행, 출루왕에게 배우고 ",
+        "03 \"비난과 조롱도 얼마든지 받겠다\" 308억 잭팟에도 웃지 못한 구자욱, 성난 삼성 팬심 이해했다 \"다 "
       ],
-      "page_text_chars": 1947,
+      "page_text_chars": 1864,
       "seconds": 0.3,
       "result": "가능"
     },
@@ -246,18 +246,18 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.mydaily.co.kr/kbo_rss.xml",
-      "bytes": 803735,
+      "bytes": 801003,
       "items": 100,
-      "newest": "2026-12-08 11:41",
-      "oldest": "2026-12-04 10:31",
+      "newest": "2026-12-08 14:30",
+      "oldest": "2026-12-04 13:00",
       "fresh": true,
       "has_author": true,
       "samples": [
-        "'구자욱 OUT→원태인·전병우 잔류' 이종열 단장에게 물었다, 삼성 FA 시장서 철수하나요? \"철수까지는 아",
-        "KIA 아시아쿼터 시라카와 붙잡았다…20만달러에 재계약 \"챔피언스필드 마운드에 다시 오를 수 있어 기쁘다\"[",
-        "'와' 구자욱 환영 위해 SSG 선수단 출격!...심지어 '청라돔 배경' 입단식도 준비했었다, '10일' 랜"
+        "KBO, 2027 KBO 개막 팬페스트 개최 대행 사업자 선정 입찰 공고",
+        "SSG '랜더스 펫 프렌즈 캠페인' 성료...최초 선수단·팬·임직원 함께 봉사활동 참여",
+        "태극마크 단 유소년야구 꿈나무들, 대한유소년야구연맹 제22기 대표팀 대만 가오슝 국제교류전 참가! 윤규진 총"
       ],
-      "seconds": 3.2,
+      "seconds": 3.0,
       "result": "가능"
     },
     {
@@ -269,18 +269,18 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://sports.khan.co.kr/rss/baseball_korea-baseball",
-      "bytes": 31674,
+      "bytes": 31738,
       "items": 30,
-      "newest": "2026-12-08 11:07",
-      "oldest": "2026-12-06 07:05",
+      "newest": "2026-12-08 14:13",
+      "oldest": "2026-12-06 10:56",
       "fresh": true,
       "has_author": true,
       "samples": [
-        "[공식발표] 시라카와, 내년에도 KIA와 함께…총액 20만 달러에 아시아쿼터 재계약 완료",
-        "“너무 아쉬운 시즌” 마친 안현민의 겨울…광주에서, 그다음엔 미국으로",
-        "최형우 100억→구자욱 308억, 10년 만에 3배 폭발한 FA 계약 규모에도 칼 겨누지 못하는 샐러리캡의 "
+        "SSG·삼성 미션 완료→두산·KIA 정면승부…왕년의 ‘큰손’들이 겨루는 FA 서바이벌 게임",
+        "아쿼 2년 차 맞는 KBO리그···아쿼 10명 조기 확정 ‘전원 투수·7명은 리그 유경험자’",
+        "[공식발표] 시라카와, 내년에도 KIA와 함께…총액 20만 달러에 아시아쿼터 재계약 완료"
       ],
-      "seconds": 0.9,
+      "seconds": 0.8,
       "result": "가능"
     },
     {
@@ -313,7 +313,7 @@
       "http_status": 403,
       "final_url": "https://www.wbsc.org/feed/rss",
       "bytes": 919,
-      "seconds": 0.2,
+      "seconds": 0.3,
       "result": "접근 거부"
     },
     {
@@ -349,7 +349,7 @@
       "samples": [],
       "page_text_chars": 1616,
       "note": "사이트가 빠뜨린 중간 인증서를 보완해서 접속(검증 유지) / 기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 2.3,
+      "seconds": 2.0,
       "result": "내용 없음"
     },
     {
@@ -367,7 +367,7 @@
       "samples": [],
       "page_text_chars": 63,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 1.6,
+      "seconds": 1.5,
       "result": "내용 없음"
     },
     {
@@ -398,7 +398,7 @@
       "http_status": 403,
       "final_url": "https://www.doosanbears.com/",
       "bytes": 118,
-      "seconds": 0.9,
+      "seconds": 1.0,
       "result": "접근 거부"
     },
     {
@@ -428,8 +428,8 @@
       "robots": "robots.txt 없음/확인불가",
       "http_status": 403,
       "final_url": "https://www.giantsclub.com/",
-      "bytes": 939,
-      "seconds": 0.2,
+      "bytes": 942,
+      "seconds": 0.3,
       "result": "접근 거부"
     },
     {
@@ -460,7 +460,7 @@
       "samples": [],
       "page_text_chars": 54,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 1.6,
+      "seconds": 1.8,
       "result": "내용 없음"
     },
     {
@@ -490,7 +490,7 @@
       "type": "html",
       "url": "https://www.instagram.com/hanwhaeagles_soori/",
       "robots": "robots.txt에서 차단",
-      "seconds": 0.5,
+      "seconds": 0.7,
       "result": "사이트 규칙상 차단"
     },
     {
@@ -522,7 +522,7 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.news1.kr/",
-      "bytes": 965821,
+      "bytes": 978630,
       "items": 9,
       "feeds": [
         "(사이트맵) https://www.news1.kr/api/feeds/category/",
@@ -545,7 +545,7 @@
         " → https://www.news1.kr/sports/baseball/6379437",
         "[뉴스1 PICK] '슈퍼스타' 김도영, 일구대상 수상 → https://www.news1.kr/sports/baseball/6378439"
       ],
-      "seconds": 1.4,
+      "seconds": 7.2,
       "result": "탐색 완료"
     },
     {
@@ -558,7 +558,7 @@
       "http_status": 502,
       "final_url": "https://isplus.com/",
       "bytes": 15,
-      "seconds": 0.8,
+      "seconds": 0.7,
       "result": "탐색 실패"
     },
     {
@@ -569,16 +569,16 @@
       "url": "",
       "http_status": 200,
       "items": 100,
-      "newest": "2026-12-08 11:40",
-      "oldest": "2026-12-07 12:51",
+      "newest": "2026-12-08 14:35",
+      "oldest": "2026-12-07 13:48",
       "fresh": true,
-      "note": "언론사 도메인 47곳, 가장 오래된 결과 2026-12-07 12:51",
+      "note": "언론사 도메인 49곳, 가장 오래된 결과 2026-12-07 13:48",
       "samples": [
-        "구자욱, 삼성 동료와 이별에 “가족과 헤어지는 느낌”…눈물 날 것 같...",
-        "[엔터家] 프로야구 ㉘ㅣ FA 대형 계약부터 따뜻한 나눔까지…뜨거운 스...",
-        "&quot;우승하자&quot; 308억 게임체인저의 합류, 팬들 만큼 선수들도 기대만발 &quot;안..."
+        "프로야구 스타 8인, ‘1박 2일’ 뜬다... 나성범·류지혁·심우준 출격",
+        "KIA 나성범→LG 문정빈까지…KBO 스타 8인 ‘1박 2일’에 뜬다",
+        "노시환 빅리그行 무산 &quot;거액 베팅하기 부담 컸을 것&quot;…강정호 &quot;차라리 ..."
       ],
-      "seconds": 3.0,
+      "seconds": 1.5,
       "result": "가능"
     },
     {
@@ -589,16 +589,16 @@
       "url": "",
       "http_status": 200,
       "items": 100,
-      "newest": "2026-12-08 11:46",
-      "oldest": "2026-12-08 07:15",
+      "newest": "2026-12-08 14:54",
+      "oldest": "2026-12-08 11:02",
       "fresh": true,
-      "note": "언론사 도메인 52곳, 가장 오래된 결과 2026-12-08 07:15",
+      "note": "언론사 도메인 56곳, 가장 오래된 결과 2026-12-08 11:02",
       "samples": [
-        "'페덱 덕분?' AQ로 삼성 유니폼 다시 입은 오러클린…돌고 돌아 대구로...",
-        "[IS 피플] 이승엽처럼...김도영의 고점은 아직 오지 않았다",
-        "일본인 빅리거 내년 19명 역대 최다 눈앞, 사토 데루아키 등 신규 4명 가..."
+        "디즈니, 경쟁사 구독상품까지 판매…제작 넘어 ‘유통 경쟁’",
+        "&quot;국제무대만 나가면 패배, 답답하고 짜증나&quot;…윤석민이 분석한 한일전 ...",
+        "부산시·롯데그룹, 김장김치 1만 포기 나눔 행사"
       ],
-      "seconds": 2.7,
+      "seconds": 1.1,
       "result": "가능"
     },
     {
@@ -609,16 +609,16 @@
       "url": "",
       "http_status": 200,
       "items": 100,
-      "newest": "2026-12-08 11:47",
-      "oldest": "2026-12-07 15:50",
+      "newest": "2026-12-08 14:33",
+      "oldest": "2026-12-07 17:36",
       "fresh": true,
-      "note": "언론사 도메인 44곳, 가장 오래된 결과 2026-12-07 15:50",
+      "note": "언론사 도메인 38곳, 가장 오래된 결과 2026-12-07 17:36",
       "samples": [
-        "[오피셜] 초대박! 구자욱 놓친 삼성, '195억' 원태인 이어 마지막 FA까지...",
-        "'페덱 덕분?' AQ로 삼성 유니폼 다시 입은 오러클린…돌고 돌아 대구로...",
-        "일본인 빅리거 내년 19명 역대 최다 눈앞, 사토 데루아키 등 신규 4명 가..."
+        "노시환 빅리그行 무산 &quot;거액 베팅하기 부담 컸을 것&quot;…강정호 &quot;차라리 ...",
+        "SSG·삼성 미션 완료→두산·KIA 정면승부…왕년의 ‘큰손’들이 겨루는...",
+        "[AI그래픽] KBO FA 체결 현황…계약 완료 8명(잔류 7, 이적 1)"
       ],
-      "seconds": 2.7,
+      "seconds": 1.1,
       "result": "가능"
     },
     {
@@ -630,16 +630,16 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.sportschosun.com/rss/index_bs.htm",
-      "bytes": 105770,
+      "bytes": 105894,
       "items": 100,
-      "newest": "2026-12-08 11:51",
-      "oldest": "2026-12-06 17:50",
+      "newest": "2026-12-08 14:47",
+      "oldest": "2026-12-07 00:22",
       "fresh": true,
       "has_author": true,
       "samples": [
-        "182SV→탐욕→$1억 소멸, '166㎞ 커터의 대가' 이렇게 추락하네, 투구 조작으로 최대 25년형",
-        "왜 에이전트 없었나. 구자욱이 혼자 협상한 진짜 이유 → \"추천하지는 않습니다\"",
-        "[오피셜] '또 계약 터졌다' KIA 공격적 행보, 20만 달러 시라카와 재계약…\"챔필 마운드 다시 올라 기"
+        "\"국제무대만 나가면 패배, 답답하고 짜증나\"…윤석민이 분석한 한일전 열세 냉정한 진단 \"희소성 실종→日A급보",
+        "이럴수가! \"약물 검사도 중단됐다\", 락아웃 기간 ML 선수들 금지 약물 무방비 노출 위험",
+        "노시환 빅리그行 무산 \"거액 베팅하기 부담 컸을 것\"…강정호 \"차라리 올해 안 간 게 다행→집중공략 당해 잠"
       ],
       "seconds": 1.5,
       "result": "가능"
@@ -653,16 +653,16 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.spotvnews.co.kr/news/articleList.html?sc_sub_section_code=S2N80&view_type=sm",
-      "bytes": 108383,
+      "bytes": 108420,
       "items": 26,
       "links_matched": 26,
       "samples": [
+        "'페덱 日 롯데 전격 이적' 한국 거쳐 일본 발판삼아 ML 컴백? \"美 복귀 가능성 여전히 열려 있다\" [스",
         "[오피셜] KIA 광폭 행보! 이번엔 亞 쿼터다!…전상현+김태군 계약→시라카와와 20만 달러 재계약 확정 [",
-        "\"우승하자\" 308억 게임체인저의 합류, 팬들 만큼 선수들도 기대만발 \"안 믿겼다, 무조건 3강\" [스포티비",
         "삼성 KS 우승 주역 마침내 결혼…국가대표 신부와 2년 열애 끝에 백년가약 \"누구보다 내 생활을 잘 이해하는"
       ],
-      "page_text_chars": 8165,
-      "seconds": 0.7,
+      "page_text_chars": 8175,
+      "seconds": 0.8,
       "result": "가능"
     },
     {
@@ -674,16 +674,16 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.sportsseoul.com/sports/baseball",
-      "bytes": 83702,
-      "items": 57,
-      "links_matched": 57,
+      "bytes": 83587,
+      "items": 59,
+      "links_matched": 59,
       "samples": [
-        "[스포츠서울 | 김동영 기자] KIA가 아시아쿼터 투수 시라카와 게이쇼(25)를 잡았다. 전체 외국인 선수 ",
-        "[스포츠서울 | 고척=이소영 기자] “준비를 제대로 하고 싶어서요.” 2026시즌 한국시리즈(KS)에서 뼈아",
-        "[스포츠서울 | 김동영 기자] 프리에이전트(FA) 광풍이 이번에도 분다. '역대 최고액' 타이틀이 붙은 계약"
+        "[스포츠서울 | 이소영 기자] “정중하게 사양하겠습니다.” 올겨울 자유계약선수(FA) 투타 최대어가 서로 다",
+        "[스포츠서울 | 강윤식 기자] 기대했던 프리에이전트(FA) 영입은 없을 전망이다. 대신 ‘내실’을 다지며 내",
+        "‘스포츠와 스타’들에게 집중되는 수많은 관심과 시선들. 더우기 쉼없이 돌아가는 스마트폰 영상기기들. 단순한 "
       ],
-      "page_text_chars": 10118,
-      "seconds": 1.9,
+      "page_text_chars": 10104,
+      "seconds": 1.5,
       "result": "가능"
     },
     {
@@ -695,7 +695,7 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.news1.kr/api/feeds/google",
-      "bytes": 73618,
+      "bytes": 73522,
       "items": 0,
       "samples": [],
       "has_titles": false,
