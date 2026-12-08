@@ -3,7 +3,7 @@ import { db, guarded, STATUSES } from "./_lib.js";
 
 export default guarded(async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST만 가능" });
-  const { kind, id, ids, post_status, blog_url, is_favorite, only_unread } = req.body || {};
+  const { kind, id, ids, post_status, blog_url, is_favorite, only_unread, only_status } = req.body || {};
   const data = { updated_at: new Date().toISOString() };
   if (post_status !== undefined) {
     if (!STATUSES.includes(post_status)) return res.status(400).json({ error: "알 수 없는 상태" });
@@ -18,8 +18,10 @@ export default guarded(async (req, res) => {
   const list = (ids || [id]).map((x) => parseInt(x, 10)).filter((x) => x > 0).slice(0, 500);
   if (!list.length) return res.status(400).json({ error: "대상이 없습니다" });
   const table = kind === "issue" ? "issues" : "articles";
-  // only_unread: 화면에 지나간 기사 자동 확인용 — 이미 다른 상태(포스팅 후보 등)인 것은 건드리지 않음
-  const extra = only_unread ? `&post_status=eq.${encodeURIComponent("미확인")}` : "";
+  // only_status: 그 상태인 것만 바꿈 — 읽음 표시·되돌리기가 포스팅 후보 같은 다른 상태를 덮어쓰지 않게
+  const cond = only_status || (only_unread ? "미확인" : "");
+  if (cond && !STATUSES.includes(cond)) return res.status(400).json({ error: "알 수 없는 상태" });
+  const extra = cond ? `&post_status=eq.${encodeURIComponent(cond)}` : "";
   await db(`${table}?id=in.(${list.join(",")})${extra}`, { method: "PATCH", body: data, prefer: "return=minimal" });
 
   // 이슈 상태를 바꾸면 묶인 기사들도 같은 상태로 (이후 들어오는 후속 기사는 '미확인'으로 남아 눈에 띔)

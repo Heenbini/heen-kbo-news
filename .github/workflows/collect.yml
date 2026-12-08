@@ -1,9 +1,14 @@
-name: 기사 수집 (매시간)
+name: 기사 수집 (30분마다)
 
 on:
   schedule:
-    - cron: "17 * * * *"   # 매시 17분 (UTC 기준이지만 '매시간'이라 한국 시간도 매시 17분)
-  workflow_dispatch: {}     # Actions 탭에서 '즉시 수집' 버튼
+    - cron: "0,30 * * * *"   # 매시 정각·30분 (GitHub 예약은 늦게 시작될 수 있음 → 외부 예약(cron-job.org)이 정시에 깨워 줌)
+  workflow_dispatch:         # Actions 탭 'Run workflow', 사이트 '지금 수집' 버튼, cron-job.org
+    inputs:
+      report:
+        description: "검증 보고서도 만들어 저장소에 올리기"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -49,10 +54,10 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          WRITE_REPORT: ${{ github.event_name != 'schedule' && '1' || '' }}
+          WRITE_REPORT: ${{ (github.event_name == 'push' || inputs.report) && '1' || '' }}
 
-      - name: 검증 보고서 (수동 실행 때만)
-        if: github.event_name != 'schedule'
+      - name: 검증 보고서 (요청했을 때만)
+        if: github.event_name == 'push' || inputs.report
         run: |
           python scripts/reclassify.py
           python scripts/report.py
@@ -65,8 +70,8 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
 
-      - name: 실패 기록 남기기 (수동 실행 때만)
-        if: failure() && github.event_name != 'schedule'
+      - name: 실패 기록 남기기 (요청했을 때만)
+        if: failure() && (github.event_name == 'push' || inputs.report)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

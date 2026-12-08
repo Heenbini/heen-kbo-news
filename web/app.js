@@ -123,7 +123,7 @@ function buildTeamChips() {
 document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
   b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-  state.tab = b.dataset.tab; state.offset = 0;
+  state.tab = b.dataset.tab; state.offset = 0; picked.clear();
   syncFilterVisibility();
   state.tab === "status" ? loadStatus() : load();
 }));
@@ -132,16 +132,12 @@ $("#q").addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTime
 ["#source", "#date", "#statusSel", "#sort", "#unread", "#nophoto"].forEach((s) =>
   $(s).addEventListener("change", () => { state.offset = 0; load(); }));
 $("#grouped").addEventListener("change", render);
-$("#autoread").addEventListener("change", () => {
-  try { localStorage.setItem("autoread", $("#autoread").checked ? "1" : "0"); } catch {}
-  observeAll();
-});
 $("#moreBtn").addEventListener("click", () => { state.offset += 150; load(true); });
 $("#refreshBtn").addEventListener("click", () => { loadHeader(); state.tab === "status" ? loadStatus() : load(); });
 
 // ------------------------------------------------------------------ 목록
 async function load(append = false) {
-  if (!append) $("#list").replaceChildren(el("p", "empty", "불러오는 중…"));
+  if (!append) { $("#list").replaceChildren(el("p", "empty", "불러오는 중…")); picked.clear(); refreshPicks(); }
   try {
     const d = await api(`/api/articles?${params()}`);
     if (append) { state.data.articles.push(...d.articles); Object.assign(state.data.issues, d.issues); }
@@ -217,6 +213,7 @@ function articleCard(a, { issue = null, compact = false } = {}) {
 
   const foot = el("div", "foot");
   const blog = blogRow("article", a);
+  foot.append(pickButton(card, `a:${a.id}`));
   foot.append(statusSelect(a.post_status, (v) => setStatus("article", a, v, card, blog)));
   const star = el("button", `star${a.is_favorite ? " on" : ""}`, a.is_favorite ? "★" : "☆");
   star.title = "즐겨찾기";
@@ -227,6 +224,7 @@ function articleCard(a, { issue = null, compact = false } = {}) {
   });
   foot.append(star);
   card.append(foot, blog);
+  tapToPick(card, `a:${a.id}`);
   return card;
 }
 
@@ -258,6 +256,7 @@ function issueBlock(issue, members) {
 
   const foot = el("div", "foot");
   const blog = blogRow("issue", issue);
+  foot.append(pickButton(box, `i:${issue.id}`));
   foot.append(statusSelect(issue.post_status, (v) => setStatus("issue", issue, v, null, blog)));
   const tog = el("button", "toggle", `▸ 기사 ${issue.count}건`);
   foot.append(tog);
@@ -270,12 +269,12 @@ function issueBlock(issue, members) {
       const all = d ? d.articles : members;
       list.replaceChildren(...all.map((m) => articleCard(m, { issue, compact: true })));
       list.dataset.full = "1";
-      observeAll();
     }
     list.hidden = !list.hidden;
     tog.textContent = list.hidden ? `▸ 기사 ${issue.count}건` : "▾ 접기";
   });
   box.append(list);
+  tapToPick(box, `i:${issue.id}`);
   box.dataset.members = members.map((m) => m.id).join(",");
   return box;
 }
@@ -295,7 +294,7 @@ function render() {
   $("#list").replaceChildren(...(out.length ? out : [el("p", "empty", "조건에 맞는 기사가 없어요.")]));
   state.groupCount = seen.size;
   updateCount();
-  observeAll();
+  refreshPicks();
 }
 
 function updateCount() {
@@ -304,59 +303,89 @@ function updateCount() {
   $("#count").textContent = `기사 ${arts.length}건${$("#grouped").checked && state.groupCount ? ` · 이슈 ${state.groupCount}개` : ""} · 새 기사 ${fresh}건`;
 }
 
-// ------------------------------------------------------------------ 본 기사 자동 확인
-// 카드가 화면에 1.2초 이상 보이면 '확인 완료'로 모아 두었다가 몇 초마다 한꺼번에 저장한다.
-const pending = new Set();
-const timers = new Map();
-let flushTimer;
-const io = new IntersectionObserver((entries) => {
-  for (const en of entries) {
-    const node = en.target;
-    if (en.isIntersecting) {
-      timers.set(node, setTimeout(() => {
-        const ids = node.dataset.members ? node.dataset.members.split(",") : [node.dataset.id];
-        const arts = state.data.articles.filter((a) => ids.includes(String(a.id)));
-        markRead(arts, false);
-        io.unobserve(node);
-      }, 1200));
-    } else { clearTimeout(timers.get(node)); timers.delete(node); }
-  }
-}, { threshold: 0.6 });
+// ------------------------------------------------------------------ 골라서 읽음 표시
+// 카드의 동그라미(또는 카드 빈 곳)를 눌러 고른 뒤, 아래 막대에서 '읽음 표시'를 누른다.
+// 화면을 내리기만 해서는 아무것도 바뀌지 않는다. 제목을 눌러 원문을 연 기사만 바로 읽음이 된다.
+const picked = new Set();
 
-function observeAll() {
-  io.disconnect();
-  if (!$("#autoread").checked || state.tab === "posting") return;
-  document.querySelectorAll("#list .card:not(.read), #list .issue").forEach((n) => {
-    if (n.classList.contains("issue")) {
-      const ids = n.dataset.members.split(",");
-      if (!state.data.articles.some((a) => ids.includes(String(a.id)) && a.post_status === "미확인")) return;
+function pickButton(node, key) {
+  const b = el("button", "pick");
+  b.type = "button"; b.title = "선택"; b.setAttribute("aria-label", "선택");
+  b.addEventListener("click", (e) => { e.stopPropagation(); togglePick(key); });
+  node.dataset.pick = key;
+  return b;
+}
+function tapToPick(node, key) {
+  node.addEventListener("click", (e) => {
+    if (e.target.closest("a, button, select, input, .members")) return;
+    if (getSelection && String(getSelection())) return;   // 글자를 드래그해 복사할 때는 무시
+    togglePick(key);
+  });
+}
+function togglePick(key) {
+  picked.has(key) ? picked.delete(key) : picked.add(key);
+  refreshPicks();
+}
+function refreshPicks() {
+  document.querySelectorAll("[data-pick]").forEach((n) => {
+    const on = picked.has(n.dataset.pick);
+    n.classList.toggle("picked", on);
+    const b = n.querySelector(":scope > .foot > .pick"); if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  const bar = $("#pickBar");
+  bar.hidden = !picked.size;
+  document.body.classList.toggle("picking", picked.size > 0);
+  $("#pickCount").textContent = `${picked.size}개 선택`;
+}
+
+// 고른 것 → 기사 목록 (이슈는 묶인 기사 전체를 서버에서 받아 온다)
+async function pickedArticles() {
+  const byId = new Map(state.data.articles.map((a) => [String(a.id), a]));
+  const out = new Map();
+  for (const key of picked) {
+    const [k, id] = key.split(":");
+    if (k === "a") { const a = byId.get(id); if (a) out.set(id, a); }
+    else {
+      const d = await api(`/api/articles?issue=${id}&sort=latest&limit=200`);
+      for (const a of d.articles) out.set(String(a.id), byId.get(String(a.id)) || a);
     }
-    io.observe(n);
+  }
+  return [...out.values()];
+}
+
+function paint(a) {
+  document.querySelectorAll(`.card[data-id="${a.id}"]`).forEach((n) => {
+    n.classList.toggle("read", a.post_status !== "미확인");
+    const s = n.querySelector(".foot select"); if (s) { s.value = a.post_status; s.classList.toggle("set", a.post_status !== "미확인" && a.post_status !== "확인 완료"); }
   });
 }
 
-function markRead(arts, immediate = true) {
-  for (const a of arts) {
-    if (a.post_status !== "미확인") continue;
-    a.post_status = "확인 완료";
-    pending.add(a.id);
-    document.querySelectorAll(`.card[data-id="${a.id}"]`).forEach((n) => {
-      n.classList.add("read");
-      const s = n.querySelector(".foot select"); if (s) s.value = "확인 완료";
-    });
-  }
-  updateCount();
-  clearTimeout(flushTimer);
-  flushTimer = setTimeout(flush, immediate ? 300 : 4000);
+async function applyPicked(toRead) {
+  try {
+    const arts = (await pickedArticles()).filter((a) => toRead ? a.post_status === "미확인" : a.post_status === "확인 완료");
+    if (!arts.length) { toast(toRead ? "고른 것 중 새 기사가 없어요" : "고른 것 중 '확인 완료' 기사가 없어요"); return; }
+    const status = toRead ? "확인 완료" : "미확인";
+    const ids = arts.map((a) => a.id);
+    for (let i = 0; i < ids.length; i += 400)
+      await api("/api/update", { method: "POST", body: { kind: "article", ids: ids.slice(i, i + 400), post_status: status, only_status: toRead ? "미확인" : "확인 완료" } });
+    arts.forEach((a) => { a.post_status = status; paint(a); });
+    picked.clear(); refreshPicks(); updateCount();
+    toast(toRead ? `${arts.length}건을 읽음으로 표시했어요` : `${arts.length}건을 새 기사로 되돌렸어요`);
+  } catch (e) { alertErr(e); }
 }
+$("#pickRead").addEventListener("click", () => applyPicked(true));
+$("#pickUnread").addEventListener("click", () => applyPicked(false));
+$("#pickClear").addEventListener("click", () => { picked.clear(); refreshPicks(); });
 
-function flush(keepalive = false) {
-  if (!pending.size) return;
-  const ids = [...pending]; pending.clear();
-  api("/api/update", { method: "POST", keepalive, body: { kind: "article", ids, post_status: "확인 완료", only_unread: true } })
-    .catch((e) => { ids.forEach((id) => pending.add(id)); alertErr(e); });
+// 제목을 눌러 원문을 열면 그 기사만 읽음
+function markRead(arts) {
+  const fresh = arts.filter((a) => a.post_status === "미확인");
+  if (!fresh.length) return;
+  fresh.forEach((a) => { a.post_status = "확인 완료"; paint(a); });
+  updateCount();
+  api("/api/update", { method: "POST", keepalive: true, body: { kind: "article", ids: fresh.map((a) => a.id), post_status: "확인 완료", only_status: "미확인" } })
+    .catch(alertErr);
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(true); });
 
 $("#markAll").addEventListener("click", async () => {
   const arts = state.data.articles.filter((a) => a.post_status === "미확인");
@@ -426,7 +455,6 @@ function init() {
   decorateTabs();
   $("#date").value = todayKST();
   $("#statusSel").replaceChildren(new Option("포스팅 진행 중 전체", ""), ...STATUSES.slice(2).map((s) => new Option(s, s)));
-  try { if (localStorage.getItem("autoread") === "0") $("#autoread").checked = false; } catch {}
   buildTeamChips();
   syncFilterVisibility();
   loadHeader();

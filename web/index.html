@@ -75,7 +75,6 @@
           <label class="tg"><input id="unread" type="checkbox"><span>새 기사만</span></label>
           <label class="tg"><input id="grouped" type="checkbox" checked><span>이슈로 묶기</span></label>
           <label class="tg"><input id="nophoto" type="checkbox" checked><span>포토 숨기기</span></label>
-          <label class="tg" title="화면에 지나간 기사를 자동으로 '확인 완료'로 바꿔요"><input id="autoread" type="checkbox" checked><span>본 기사 자동 확인</span></label>
         </div>
       </div>
 
@@ -102,6 +101,13 @@
 
       <section id="statusView" hidden></section>
     </div>
+  </div>
+
+  <div id="pickBar" class="pickbar" hidden>
+    <span id="pickCount"></span>
+    <button id="pickRead" class="pb-main" type="button">읽음 표시</button>
+    <button id="pickUnread" class="pb-sub" type="button">새 기사로</button>
+    <button id="pickClear" class="pb-x" type="button" aria-label="선택 해제">✕</button>
   </div>
 
   <script src="/app.js" type="module"></script>
