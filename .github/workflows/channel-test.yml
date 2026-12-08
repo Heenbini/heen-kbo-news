@@ -32,6 +32,9 @@ jobs:
 
       - name: 채널 테스트 실행
         run: python scripts/test_channels.py
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
 
       - name: 결과 저장
         run: |
