@@ -199,14 +199,15 @@ def test_sitemap(ch: dict, resp: requests.Response) -> dict:
 
 
 def test_naver(ch: dict) -> dict:
-    """네이버 검색 API(공식)로 최근 뉴스 검색. 키가 없으면 건너뛴다."""
+    """네이버 뉴스 검색(NAVER API HUB 공식 API). 키가 없으면 건너뛴다."""
     cid, secret = os.environ.get("NAVER_CLIENT_ID"), os.environ.get("NAVER_CLIENT_SECRET")
     if not cid or not secret:
         return {"skipped": "네이버 API 키 미설정 — 키를 넣으면 자동으로 테스트됨"}
+    # 2026-07-31부터 신규 키는 네이버 클라우드 NAVER API HUB에서 발급
     r = requests.get(
-        "https://openapi.naver.com/v1/search/news.json",
-        params={"query": ch["query"], "display": 100, "sort": "date"},
-        headers={"X-Naver-Client-Id": cid, "X-Naver-Client-Secret": secret},
+        "https://naverapihub.apigw.ntruss.com/search/v1/news",
+        params={"query": ch["query"], "display": 100, "sort": "date", "format": "json"},
+        headers={"X-NCP-APIGW-API-KEY-ID": cid, "X-NCP-APIGW-API-KEY": secret},
         timeout=TIMEOUT,
     )
     out: dict = {"http_status": r.status_code}
