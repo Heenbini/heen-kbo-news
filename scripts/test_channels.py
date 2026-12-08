@@ -156,12 +156,46 @@ def test_discover(ch: dict, resp: requests.Response) -> dict:
             if urlparse(full).netloc.endswith(urlparse(resp.url).netloc.replace("www.", "")):
                 menu.setdefault(full, text[:30])
     found = list(menu.items())[:15]
+    # 검색엔진용 기사 목록(사이트맵) 주소도 robots.txt에서 찾아 둔다
+    base = f"{urlparse(resp.url).scheme}://{urlparse(resp.url).netloc}"
+    try:
+        rt = requests.get(base + "/robots.txt", headers={"User-Agent": UA}, timeout=TIMEOUT)
+        sitemaps = re.findall(r"(?im)^\s*sitemap:\s*(\S+)", rt.text) if rt.ok else []
+    except requests.RequestException:
+        sitemaps = []
+    feeds += [f"(사이트맵) {s}" for s in sitemaps]
     return {
         "items": len(feeds) + len(found),
         "feeds": feeds,
         "menu_links": [f"{t} → {u}" for u, t in found],
         "samples": feeds[:3] + [f"{t} → {u}" for u, t in found[:3]],
     }
+
+
+def test_sitemap(ch: dict, resp: requests.Response) -> dict:
+    """검색엔진용 기사 목록(사이트맵) 확인. 기사 주소와 발행 시각을 센다."""
+    text = resp.text
+    if "<sitemapindex" in text:
+        subs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
+        return {"items": 0, "note": f"사이트맵 묶음 — 하위 {len(subs)}개: " + ", ".join(subs[:4])}
+    locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
+    pattern = ch.get("article_pattern")
+    if pattern:
+        locs = [u for u in locs if re.search(pattern, u)]
+    dates = re.findall(r"<(?:news:publication_date|lastmod)>\s*([^<\s]+)\s*<", text)
+    out: dict = {"items": len(locs), "samples": locs[:3]}
+    parsed = []
+    for d in dates:
+        try:
+            parsed.append(datetime.fromisoformat(d.replace("Z", "+00:00")))
+        except ValueError:
+            pass
+    parsed = [p if p.tzinfo else p.replace(tzinfo=KST) for p in parsed]
+    if parsed:
+        out["newest"] = max(parsed).astimezone(KST).strftime("%Y-%m-%d %H:%M")
+        out["fresh"] = (datetime.now(timezone.utc) - max(parsed)) < timedelta(hours=FRESH_HOURS)
+    out["has_titles"] = "<news:title>" in text
+    return out
 
 
 def test_naver(ch: dict) -> dict:
@@ -262,7 +296,7 @@ def classify(r: dict) -> str:
         return "주소 없음"
     if r.get("items", 0) == 0:
         return "내용 없음"
-    if r.get("type") == "rss" and r.get("fresh") is False:
+    if r.get("type") in ("rss", "sitemap") and r.get("fresh") is False:
         return "가능(오래된 기사만)"
     return "가능"
 
@@ -287,7 +321,7 @@ def run() -> list[dict]:
                 r["final_url"] = resp.url
                 r["bytes"] = len(resp.content)
                 if resp.status_code < 400:
-                    tester = {"rss": test_rss, "html": test_html, "discover": test_discover}[ch["type"]]
+                    tester = {"rss": test_rss, "html": test_html, "discover": test_discover, "sitemap": test_sitemap}[ch["type"]]
                     r.update(tester(ch, resp))
             if notes:
                 r["note"] = " / ".join(notes + ([r["note"]] if r.get("note") else []))

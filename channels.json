@@ -42,14 +42,6 @@
       "article_pattern": "/sports/baseball/\\d+"
     },
     {
-      "id": "news1_rss_sports",
-      "group": "언론사",
-      "name": "뉴스1 (스포츠 RSS 추정)",
-      "type": "rss",
-      "url": "https://rss.news1.kr/rss/sports.xml",
-      "baseball_only": false
-    },
-    {
       "id": "osen_list_baseball",
       "group": "언론사",
       "name": "OSEN (야구 목록)",
@@ -64,22 +56,6 @@
       "type": "html",
       "url": "https://sports.chosun.com/baseball/",
       "article_pattern": "/(baseball|sports)/\\d{4}-\\d{2}-\\d{2}/\\d+|/news/\\d+"
-    },
-    {
-      "id": "chosun_rss",
-      "group": "언론사",
-      "name": "스포츠조선 (RSS 추정)",
-      "type": "rss",
-      "url": "https://sports.chosun.com/rss/baseball.xml",
-      "baseball_only": true
-    },
-    {
-      "id": "spotv_rss_all",
-      "group": "언론사",
-      "name": "SPOTV NEWS (전체 RSS)",
-      "type": "rss",
-      "url": "https://www.spotvnews.co.kr/rss/allArticle.xml",
-      "baseball_only": false
     },
     {
       "id": "spotv_list_baseball",
@@ -288,32 +264,11 @@
       "url": "https://www.news1.kr/"
     },
     {
-      "id": "disc_chosun",
-      "group": "주소탐색",
-      "name": "스포츠조선 첫 화면 탐색",
-      "type": "discover",
-      "url": "https://sports.chosun.com/"
-    },
-    {
       "id": "disc_isplus",
       "group": "주소탐색",
       "name": "일간스포츠 첫 화면 탐색",
       "type": "discover",
       "url": "https://isplus.com/"
-    },
-    {
-      "id": "disc_starnews",
-      "group": "주소탐색",
-      "name": "스타뉴스 첫 화면 탐색",
-      "type": "discover",
-      "url": "https://www.starnewskorea.com/"
-    },
-    {
-      "id": "disc_spotv",
-      "group": "주소탐색",
-      "name": "SPOTV NEWS 첫 화면 탐색",
-      "type": "discover",
-      "url": "https://www.spotvnews.co.kr/"
     },
     {
       "id": "naver_hanwha",
@@ -335,6 +290,38 @@
       "name": "네이버 뉴스검색 API (KBO FA 계약)",
       "type": "naver_api",
       "query": "KBO FA 계약"
+    },
+    {
+      "id": "chosun_rss_bb",
+      "group": "언론사",
+      "name": "스포츠조선 (야구 RSS 후보 index_bb)",
+      "type": "rss",
+      "url": "https://www.sportschosun.com/rss/index_bb.htm",
+      "baseball_only": true
+    },
+    {
+      "id": "chosun_rss_bs",
+      "group": "언론사",
+      "name": "스포츠조선 (RSS 후보 index_bs)",
+      "type": "rss",
+      "url": "https://www.sportschosun.com/rss/index_bs.htm",
+      "baseball_only": false
+    },
+    {
+      "id": "spotv_list_kbo",
+      "group": "언론사",
+      "name": "SPOTV NEWS (KBO 목록)",
+      "type": "html",
+      "url": "https://www.spotvnews.co.kr/news/articleList.html?sc_sub_section_code=S2N80&view_type=sm",
+      "article_pattern": "articleView\\.html\\?idxno=\\d+"
+    },
+    {
+      "id": "sportsseoul_list_baseball2",
+      "group": "언론사",
+      "name": "스포츠서울 (야구 목록)",
+      "type": "html",
+      "url": "https://www.sportsseoul.com/sports/baseball",
+      "article_pattern": "sportsseoul\\.com/(news|sports|article)/[^\"' ]*\\d{5,}|^/(news|sports|article)/[^\"' ]*\\d{5,}"
     }
   ]
 }
