@@ -1,0 +1,140 @@
+"""기사 제목·소개글로 야구 여부, 관련 구단, 분류, 기사 성격, 중요도를 정한다.
+
+AI 없이 키워드 규칙만 쓴다(무료·예측 가능). 규칙은 여기서 고치면 다음 실행부터 반영된다.
+"""
+
+from __future__ import annotations
+
+import re
+
+# 야구 기사인지 판단할 때 쓰는 단어 (농구·배구도 같은 기업 팀명이 있어서 기업명만으로는 판단하지 않음)
+BASEBALL_WORDS = [
+    "야구", "KBO", "이글스", "트윈스", "위즈", "라이온즈", "베어스", "랜더스", "자이언츠",
+    "다이노스", "타이거즈", "히어로즈", "투수", "타자", "홈런", "마운드", "불펜", "포수",
+    "내야수", "외야수", "유격수", "선발", "타율", "평균자책", "세이브", "WBSC", "APBC",
+    "프리미어12", "WBC", "퓨처스", "드래프트", "골든글러브", "한국시리즈", "MLB", "메이저리그",
+]
+
+TEAMS = {
+    "한화": ["한화", "이글스"],
+    "LG": ["LG", "트윈스"],
+    "KT": ["KT", "kt", "위즈"],
+    "삼성": ["삼성", "라이온즈"],
+    "두산": ["두산", "베어스"],
+    "SSG": ["SSG", "랜더스"],
+    "롯데": ["롯데", "자이언츠"],
+    "NC": ["NC", "다이노스"],
+    "KIA": ["KIA", "기아", "타이거즈"],
+    "키움": ["키움", "히어로즈"],
+}
+NATIONAL = ["국가대표", "대표팀", "WBSC", "APBC", "프리미어12", "WBC", "아시안게임", "올림픽", "U-23", "U-18"]
+
+# (분류명, 키워드) — 위에서부터 먼저 맞는 것으로 정한다
+CATEGORIES = [
+    ("트레이드", ["트레이드"]),
+    ("감독·코치", ["감독 선임", "신임 감독", "사령탑", "코치", "감독 교체", "경질", "코칭스태프"]),
+    ("외국인·아시아쿼터", ["외국인", "외인", "아시아쿼터", "AQ"]),
+    ("FA·계약", ["FA", "다년계약", "비FA", "재계약", "계약", "연봉", "영입", "방출", "보류", "은퇴"]),
+    ("국가대표", NATIONAL),
+    ("부상·재활", ["부상", "수술", "재활", "검진", "이탈"]),
+    ("훈련·캠프", ["캠프", "마무리캠프", "전지훈련", "훈련"]),
+    ("규정·KBO 발표", ["규정", "규약", "KBO 이사회", "KBO 발표", "제도", "샐러리캡", "ABS", "피치클락"]),
+    ("시상·기록", ["골든글러브", "시상", "MVP", "기록", "신인왕"]),
+    ("경기", ["승리", "패배", "연승", "연패", "경기", "홈런", "선발 등판", "세이브"]),
+    ("인터뷰", ["인터뷰", "일문일답", "소감"]),
+]
+
+IMPORTANT_RULES = [
+    ("외국인·아시아쿼터 이동", ["외국인", "외인", "아시아쿼터"], ["영입", "재계약", "방출", "계약", "결별", "교체"]),
+    ("FA·다년계약", ["FA", "다년계약", "비FA"], ["계약", "잔류", "이적", "영입", "총액", "억"]),
+    ("트레이드", ["트레이드"], []),
+    ("선수 영입·재계약·방출", ["영입", "재계약", "방출", "이적", "잔류"], []),
+    ("감독·코치진 인선", ["감독", "코치", "사령탑", "코칭스태프"], ["선임", "교체", "경질", "취임", "계약", "영입", "사임"]),
+    ("국가대표", NATIONAL, ["명단", "엔트리", "일정", "승리", "패배", "결과", "선발", "감독"]),
+    ("KBO 공식 발표·규정", ["KBO", "규정", "규약", "이사회"], ["발표", "변경", "도입", "확정", "의결"]),
+]
+
+
+def text_of(title: str, summary: str | None = "") -> str:
+    return f"{title} {summary or ''}"
+
+
+OTHER_SPORTS = [
+    "농구", "배구", "축구", "KBL", "WKBL", "V리그", "K리그", "골프", "LPGA", "KLPGA", "PGA", "핸드볼",
+    "소닉붐", "세이커스", "썬더스", "점보스", "위너스", "블루팡스", "스카이워커스", "하이패스", "흥국생명",
+    "프로미", "페퍼", "정관장", "현대캐피탈", "대한항공", "도로공사", "e스포츠", "LCK", "T1", "젠지",
+]
+
+
+def is_baseball(title: str, summary: str | None = "") -> bool:
+    """야구 단어가 있거나, 구단명이 있고 다른 종목 단어가 없으면 야구 기사로 본다."""
+    t = text_of(title, summary)
+    if any(w in t for w in BASEBALL_WORDS):
+        return True
+    teams = [x for x in find_teams(title, summary) if x != "국가대표"]
+    return bool(teams) and not any(w in t for w in OTHER_SPORTS)
+
+
+def find_teams(title: str, summary: str | None = "") -> list[str]:
+    t = text_of(title, summary)
+    t = t.replace("샌프란시스코 자이언츠", "").replace("요미우리 자이언츠", "")
+    found = []
+    for team, words in TEAMS.items():
+        for w in words:
+            if len(w) <= 3 and w.isascii():
+                if re.search(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", t):
+                    found.append(team)
+                    break
+            elif w in t:
+                found.append(team)
+                break
+    if any(w in t for w in NATIONAL):
+        found.append("국가대표")
+    return found
+
+
+def find_category(title: str, summary: str | None = "") -> str:
+    t = title  # 분류는 제목 기준이 더 정확함
+    for name, words in CATEGORIES:
+        if any(w in t for w in words):
+            return name
+    return "기타"
+
+
+def find_nature(title: str) -> str:
+    if re.search(r"\[(오피셜|공식|공식발표)\]|공식 발표|공식발표|오피셜", title):
+        return "공식발표"
+    if "[단독" in title or "단독]" in title:
+        return "단독"
+    if re.search(r"(관심|영입설|협상|유력|임박|검토|할까|하나|\?)", title):
+        return "취재·설"
+    if re.search(r"(분석|칼럼|\[.*?(포커스|시선|기획)\])", title):
+        return "분석"
+    return "일반"
+
+
+def importance(title: str, summary: str | None, teams: list[str]) -> tuple[int, list[str]]:
+    t = text_of(title, summary)
+    tags = []
+    for name, must_any, also_any in IMPORTANT_RULES:
+        if any(w in t for w in must_any) and (not also_any or any(w in t for w in also_any)):
+            tags.append(name)
+    if "한화" in teams:
+        tags.append("한화이글스")
+    if any(tag != "한화이글스" for tag in tags):
+        return 2, tags
+    if tags:
+        return 1, tags
+    return 0, tags
+
+
+def classify(title: str, summary: str | None = "") -> dict:
+    teams = find_teams(title, summary)
+    level, tags = importance(title, summary, teams)
+    return {
+        "teams": teams,
+        "category": find_category(title, summary),
+        "nature": find_nature(title),
+        "importance": level,
+        "important_tags": tags,
+    }
