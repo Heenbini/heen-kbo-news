@@ -234,16 +234,16 @@ function issueBlock(issue, members) {
   box.append(badges({ ...lead, nature: members.some((m) => m.nature === "공식발표") ? "공식발표" : lead.nature },
     hasFollow ? el("span", "b new", "후속 기사") : null));
   const h = el("h3", "", issue.title);
-  h.append(el("span", "count", `${issue.count}건`));
+  h.append(el("span", "count", `· ${issue.sources}개 언론사`));
   box.append(h);
   const meta = el("div", "meta");
-  meta.append(el("span", "src", `언론사 ${issue.sources}곳`), el("span", "", `최근 ${fmt(members[0].published_at || members[0].first_seen_at)}`));
+  meta.append(el("span", "", `최근 ${fmt(members[0].published_at || members[0].first_seen_at)}`));
   box.append(meta);
 
   const foot = el("div", "foot");
   const blog = blogRow("issue", issue);
   foot.append(statusSelect(issue.post_status, (v) => setStatus("issue", issue, v, null, blog)));
-  const tog = el("button", "toggle", "기사 보기");
+  const tog = el("button", "toggle", `▸ 기사 ${issue.count}건`);
   foot.append(tog);
   box.append(foot, blog);
 
@@ -257,7 +257,7 @@ function issueBlock(issue, members) {
       observeAll();
     }
     list.hidden = !list.hidden;
-    tog.textContent = list.hidden ? "기사 보기" : "접기";
+    tog.textContent = list.hidden ? `▸ 기사 ${issue.count}건` : "▾ 접기";
   });
   box.append(list);
   box.dataset.members = members.map((m) => m.id).join(",");
