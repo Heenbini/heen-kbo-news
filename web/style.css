@@ -59,6 +59,8 @@ button { cursor: pointer; }
 .tabs button:hover { background: var(--hover); }
 .tabs button.on { color: var(--text); font-weight: 600; }
 .tabs button.on::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; background: var(--text); }
+.tabs .tab-hanwha.has-logo::before { display: none; }
+.tabs .lg-tab { height: 16px; width: auto; vertical-align: -3px; margin-right: 5px; }
 .tabs .tab-hanwha::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #f07a2a; margin-right: 6px; vertical-align: 1px; }
 
 /* ---------- 필터 */
@@ -83,6 +85,8 @@ button { cursor: pointer; }
 .team-chips button { flex-shrink: 0; border: 0; background: none; border-radius: 4px; padding: 4px 8px; font-size: 13.5px; color: var(--text-2); }
 .team-chips button:hover { background: var(--hover); }
 .team-chips button::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--text-3)); margin-right: 5px; vertical-align: 1px; }
+.team-chips button.has-logo::before { display: none; }
+.team-chips .lg-chip { height: 18px; width: auto; vertical-align: -4px; margin-right: 5px; }
 .team-chips button.on { background: var(--active); color: var(--text); font-weight: 600; }
 
 .bulk { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13px; color: var(--text-3); border-bottom: 1px solid var(--line); }
@@ -111,6 +115,9 @@ button { cursor: pointer; }
 .b.new { background: var(--accent); color: #fff; }
 .b.team { background: var(--gray-bg); color: var(--text); }
 .b.team::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--text-3)); margin-right: 4px; vertical-align: 1px; }
+.b.team.has-logo { padding-left: 4px; }
+.b.team.has-logo::before { display: none; }
+.b.team .lg { height: 14px; width: auto; vertical-align: -3px; margin-right: 4px; }
 .title { display: block; color: var(--text); text-decoration: none; font-weight: 500; font-size: 15.5px; line-height: 1.5; }
 .title:hover { text-decoration: underline; text-decoration-color: rgba(0, 0, 0, .3); text-underline-offset: 3px; }
 .meta { margin-top: 3px; color: var(--text-3); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 2px 8px; }

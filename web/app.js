@@ -5,6 +5,17 @@ const TEAM_COLORS = {
   SSG: "#ce0e2d", 롯데: "#041e42", NC: "#315288", KIA: "#ea0029", 키움: "#820024", 국가대표: "#0f3d91",
 };
 const TEAMS = ["한화", "LG", "KT", "삼성", "두산", "SSG", "롯데", "NC", "KIA", "키움"];
+const TEAM_LOGOS = {
+  한화: "hanwha", LG: "lg", KT: "kt", 삼성: "samsung", 두산: "doosan",
+  SSG: "ssg", 롯데: "lotte", NC: "nc", KIA: "kia", 키움: "kiwoom",
+};
+function logo(team, cls = "lg") {
+  if (!TEAM_LOGOS[team]) return null;
+  const img = el("img", cls);
+  img.src = `/logos/${TEAM_LOGOS[team]}.png`;
+  img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+  return img;
+}
 const $ = (s) => document.querySelector(s);
 const state = { tab: "today", team: "", offset: 0, data: { articles: [], issues: {} } };
 
@@ -99,8 +110,10 @@ function syncFilterVisibility() {
 function buildTeamChips() {
   const box = $("#teamChips");
   const mk = (label, value) => {
-    const b = el("button", value === state.team ? "on" : "", label);
-    if (value) b.style.setProperty("--c", TEAM_COLORS[value]);
+    const b = el("button", value === state.team ? "on" : "");
+    const img = value && logo(value, "lg-chip");
+    if (img) { b.classList.add("has-logo"); b.append(img); }
+    b.append(document.createTextNode(label));
     b.addEventListener("click", () => { state.team = value; state.offset = 0; buildTeamChips(); load(); });
     return b;
   };
@@ -149,8 +162,11 @@ function badges(a, extraFirst) {
   } else if (a.importance === 1) box.append(el("span", "b watch", "한화 관심"));
   if (a.nature && a.nature !== "일반") box.append(el("span", `b nat-${a.nature}`, a.nature));
   for (const t of a.teams || []) {
-    const s = el("span", "b team", t);
-    s.style.setProperty("--c", TEAM_COLORS[t] || "#666");
+    const s = el("span", "b team");
+    const img = logo(t);
+    if (img) { s.classList.add("has-logo"); s.append(img); }
+    else s.style.setProperty("--c", TEAM_COLORS[t] || "#666");
+    s.append(document.createTextNode(t));
     box.append(s);
   }
   if (a.category && !["기타", "FA·계약", "국가대표"].includes(a.category)) box.append(el("span", "b", a.category));
@@ -401,7 +417,13 @@ $("#collectBtn").addEventListener("click", async () => {
 });
 
 // ------------------------------------------------------------------ 시작
+function decorateTabs() {
+  const t = document.querySelector('#tabs [data-tab="hanwha"]');
+  if (t && !t.querySelector("img")) { t.classList.add("has-logo"); t.prepend(logo("한화", "lg-tab")); }
+}
+
 function init() {
+  decorateTabs();
   $("#date").value = todayKST();
   $("#statusSel").replaceChildren(new Option("포스팅 진행 중 전체", ""), ...STATUSES.slice(2).map((s) => new Option(s, s)));
   try { if (localStorage.getItem("autoread") === "0") $("#autoread").checked = false; } catch {}
