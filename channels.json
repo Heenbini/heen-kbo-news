@@ -313,15 +313,8 @@
       "group": "언론사",
       "name": "뉴스1 (검색엔진용 기사목록 중 야구)",
       "type": "sitemap",
-      "url": "https://www.news1.kr/api/feeds/google-news/",
+      "url": "https://www.news1.kr/api/feeds/google/",
       "article_pattern": "/sports/(baseball|overseas-baseball)/\\d+"
-    },
-    {
-      "id": "news1_sitemap_all",
-      "group": "언론사",
-      "name": "뉴스1 (검색엔진용 기사목록 전체)",
-      "type": "sitemap",
-      "url": "https://www.news1.kr/api/feeds/google-news/"
     }
   ]
 }

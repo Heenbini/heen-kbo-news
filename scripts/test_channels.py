@@ -177,7 +177,7 @@ def test_sitemap(ch: dict, resp: requests.Response) -> dict:
     text = resp.text
     if "<sitemapindex" in text:
         subs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
-        return {"items": 0, "note": f"사이트맵 묶음 — 하위 {len(subs)}개: " + ", ".join(subs[:4])}
+        return {"items": 0, "note": f"사이트맵 묶음 — 하위 {len(subs)}개: " + ", ".join(subs)}
     locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
     pattern = ch.get("article_pattern")
     if pattern:
