@@ -2,7 +2,7 @@ name: 기사 수집 (30분마다)
 
 on:
   schedule:
-    - cron: "0,30 * * * *"   # 매시 정각·30분 (GitHub 예약은 늦게 시작될 수 있음 → 외부 예약(cron-job.org)이 정시에 깨워 줌)
+    - cron: "15,45 * * * *"  # 매시 15분·45분 (GitHub 예약은 늦게 시작될 수 있음 → 외부 예약(cron-job.org)이 정시에 깨워 줌)
   workflow_dispatch:         # Actions 탭 'Run workflow', 사이트 '지금 수집' 버튼, cron-job.org
     inputs:
       report:
