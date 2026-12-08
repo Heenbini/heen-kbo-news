@@ -39,6 +39,13 @@ jobs:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
 
+      - name: 같은 사건 기사 묶기
+        run: python scripts/group_issues.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          WRITE_REPORT: ${{ github.event_name != 'schedule' && '1' || '' }}
+
       - name: 검증 보고서 (수동 실행 때만)
         if: github.event_name != 'schedule'
         run: |
@@ -46,7 +53,7 @@ jobs:
           python scripts/report.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/collect_report.md results/reclassify.md
+          git add results/
           git commit -m "수집 검증 보고서" || echo "변경 없음"
           git pull --rebase -q origin main && git push
         env:

@@ -1,0 +1,36 @@
+name: 1회성 정리 작업
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "실행할 스크립트 (scripts/ 안 파일 이름)"
+        required: true
+        default: "cleanup_noise.py"
+  push:
+    branches: [main]
+    paths:
+      - ".github/run-maintenance"   # 첫 줄에 스크립트 이름을 적으면 그 스크립트를 1회 실행
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 실행
+        run: |
+          S="${{ github.event.inputs.script }}"
+          if [ -z "$S" ]; then S=$(head -1 .github/run-maintenance); fi
+          case "$S" in *[!A-Za-z0-9_.-]*|"") echo "잘못된 이름"; exit 1;; esac
+          python "scripts/$S"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
