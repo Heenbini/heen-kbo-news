@@ -20,6 +20,14 @@ const $ = (s) => document.querySelector(s);
 const state = { tab: "today", team: "", offset: 0, data: { articles: [], issues: {} } };
 
 // ------------------------------------------------------------------ 도우미
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  try {  // 클립보드 권한이 없는 브라우저용
+    const t = document.createElement("textarea");
+    t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove(); return ok;
+  } catch { return false; }
+}
 const todayKST = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 function fmt(ts) {
   if (!ts) return "";
@@ -222,7 +230,14 @@ function articleCard(a, { issue = null, compact = false } = {}) {
     star.textContent = a.is_favorite ? "★" : "☆"; star.classList.toggle("on", a.is_favorite);
     await api("/api/update", { method: "POST", body: { kind: "article", id: a.id, is_favorite: a.is_favorite } }).catch(alertErr);
   });
-  foot.append(star);
+  const copy = el("button", "copy", "링크 복사");
+  copy.title = "기사 주소 복사";
+  copy.addEventListener("click", async () => {
+    const ok = await copyText(a.url);
+    toast(ok ? "링크를 복사했어요" : "복사하지 못했어요. 제목을 길게 눌러 복사해 주세요.");
+    if (ok) { copy.textContent = "복사됨"; setTimeout(() => (copy.textContent = "링크 복사"), 1500); }
+  });
+  foot.append(copy, star);
   card.append(foot, blog);
   tapToPick(card, `a:${a.id}`);
   return card;
@@ -540,7 +555,6 @@ function init() {
   load();
 }
 
-fetch("/api/status", { credentials: "same-origin" }).then((r) => {
-  if (r.status === 401) showLogin();
-  else { $("#app").hidden = false; init(); }
-}).catch(showLogin);
+// 시작: 로그인 확인용 요청을 따로 보내지 않고, 기사 목록과 상단 요약을 동시에 불러온다 (401이면 로그인 화면)
+$("#app").hidden = false;
+init();
