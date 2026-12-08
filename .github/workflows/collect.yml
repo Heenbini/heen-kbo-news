@@ -42,10 +42,11 @@ jobs:
       - name: 검증 보고서 (수동 실행 때만)
         if: github.event_name != 'schedule'
         run: |
+          python scripts/reclassify.py
           python scripts/report.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/collect_report.md
+          git add results/collect_report.md results/reclassify.md
           git commit -m "수집 검증 보고서" || echo "변경 없음"
           git pull --rebase -q origin main && git push
         env:

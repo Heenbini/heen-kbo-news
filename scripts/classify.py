@@ -50,7 +50,7 @@ IMPORTANT_RULES = [
     ("트레이드", ["트레이드"], []),
     ("선수 영입·재계약·방출", ["영입", "재계약", "방출", "이적", "잔류"], []),
     ("감독·코치진 인선", ["감독", "코치", "사령탑", "코칭스태프"], ["선임", "교체", "경질", "취임", "계약", "영입", "사임"]),
-    ("국가대표", NATIONAL, ["명단", "엔트리", "일정", "승리", "패배", "결과", "선발", "감독"]),
+    ("국가대표", NATIONAL, ["명단", "엔트리", "일정", "평가전", "소집", "발탁", "승리", "패배", "결과", "감독", "사령탑"]),
     ("KBO 공식 발표·규정", ["KBO", "규정", "규약", "이사회"], ["발표", "변경", "도입", "확정", "의결"]),
 ]
 
@@ -64,6 +64,13 @@ OTHER_SPORTS = [
     "소닉붐", "세이커스", "썬더스", "점보스", "위너스", "블루팡스", "스카이워커스", "하이패스", "흥국생명",
     "프로미", "페퍼", "정관장", "현대캐피탈", "대한항공", "도로공사", "e스포츠", "LCK", "T1", "젠지",
 ]
+
+
+def is_baseball_strict(title: str, summary: str | None = "") -> bool:
+    """검색 결과용: 롯데·키움 같은 기업 뉴스, e스포츠 등을 거르기 위해 야구 단어를 반드시 요구."""
+    t = text_of(title, summary)
+    hit = any(w in t for w in BASEBALL_WORDS) or ("FA" in title and "억" in title)
+    return hit and not any(w in title for w in ["e스포츠", "LCK", "롤드컵", "증권", "그룹 회장"])
 
 
 def is_baseball(title: str, summary: str | None = "") -> bool:
@@ -88,7 +95,7 @@ def find_teams(title: str, summary: str | None = "") -> list[str]:
             elif w in t:
                 found.append(team)
                 break
-    if any(w in t for w in NATIONAL):
+    if any(w in title for w in NATIONAL):  # 국가대표는 제목 기준
         found.append("국가대표")
     return found
 
@@ -114,7 +121,7 @@ def find_nature(title: str) -> str:
 
 
 def importance(title: str, summary: str | None, teams: list[str]) -> tuple[int, list[str]]:
-    t = text_of(title, summary)
+    t = title  # 중요도는 제목 기준 (소개글까지 보면 과하게 붙음)
     tags = []
     for name, must_any, also_any in IMPORTANT_RULES:
         if any(w in t for w in must_any) and (not also_any or any(w in t for w in also_any)):

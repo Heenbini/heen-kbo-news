@@ -23,7 +23,7 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from classify import classify, is_baseball  # noqa: E402
+from classify import classify, is_baseball, is_baseball_strict  # noqa: E402
 from test_channels import UA, fetch, robots_allows  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,7 +102,10 @@ def make_row(src: dict, url: str, title: str, summary: str = "", author: str | N
     title = clean(title, 200)
     if len(title) < 6:
         return None
-    if src.get("filter_baseball", src["type"] in ("rss", "naver")) and not is_baseball(title, summary):
+    if src["type"] == "naver":
+        if not is_baseball_strict(title, summary):
+            return None
+    elif src.get("filter_baseball", src["type"] == "rss") and not is_baseball(title, summary):
         return None
     info = classify(title, summary)
     return {
