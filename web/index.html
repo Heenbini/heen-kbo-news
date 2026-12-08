@@ -106,7 +106,12 @@
   <div id="pickBar" class="pickbar" hidden>
     <span id="pickCount"></span>
     <button id="pickRead" class="pb-main" type="button">읽음 표시</button>
-    <button id="pickUnread" class="pb-sub" type="button">새 기사로</button>
+    <button id="pickMore" class="pb-sub" type="button" aria-haspopup="menu">더보기 ▾</button>
+    <div id="pickMenu" class="pickmenu" role="menu" hidden>
+      <button id="pickUnread" type="button" role="menuitem">새 기사로 되돌리기</button>
+      <button id="pickHide" type="button" role="menuitem">숨기기 <small>목록에서 빼기</small></button>
+      <button id="pickReport" type="button" role="menuitem" class="danger">관련 없음 신고 <small>야구 기사가 아니에요</small></button>
+    </div>
     <button id="pickClear" class="pb-x" type="button" aria-label="선택 해제">✕</button>
   </div>
 

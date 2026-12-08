@@ -2,6 +2,10 @@
 import crypto from "node:crypto";
 
 export const STATUSES = ["미확인", "확인 완료", "포스팅 후보", "작성 예정", "작성 중", "발행 완료", "포스팅 제외"];
+// 목록에서 빠지는 상태: 내가 숨긴 기사, '관련 없음'으로 신고한 기사 (주소는 남겨 두어 다시 수집되지 않게 함)
+export const HIDDEN = ["숨김", "관련 없음"];
+export const ALL_STATUSES = [...STATUSES, ...HIDDEN];
+export const NOT_HIDDEN = `post_status=not.in.(${HIDDEN.map(encodeURIComponent).join(",")})`;
 
 function env(name) {
   const v = process.env[name];

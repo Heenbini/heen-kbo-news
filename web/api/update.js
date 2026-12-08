@@ -1,5 +1,5 @@
 // 상태 바꾸기: 확인 완료 / 포스팅 상태 / 블로그 주소 / 즐겨찾기 (기사 또는 이슈)
-import { db, guarded, STATUSES } from "./_lib.js";
+import { db, guarded, ALL_STATUSES as STATUSES } from "./_lib.js";
 
 export default guarded(async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST만 가능" });

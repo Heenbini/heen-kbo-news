@@ -23,7 +23,7 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from classify import classify, is_baseball, is_baseball_strict, player_names  # noqa: E402
+from classify import BASEBALL_WORDS, SPORTS_OUTLETS, classify, is_baseball, is_baseball_strict, player_names  # noqa: E402
 from test_channels import UA, fetch, robots_allows  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,7 +111,9 @@ def make_row(src: dict, url: str, title: str, summary: str = "", author: str | N
     if len(title) < 6:
         return None
     if src["type"] == "naver":
-        if not is_baseball_strict(title, summary, source_name, src.get("_names")):
+        # '관련 없음' 신고가 3번 이상 쌓인 매체는 제목에 야구 단어가 있을 때만 받는다
+        if (source_name in src.get("_reported", set()) and not any(w in title for w in BASEBALL_WORDS)) \
+                or not is_baseball_strict(title, summary, source_name, src.get("_names")):
             return None
     elif src.get("filter_baseball", src["type"] == "rss") and not is_baseball(title, summary):
         return None
@@ -343,9 +345,21 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001 — 이름 목록이 없어도 수집은 계속
         print("선수 이름 목록 실패:", e)
         names = set()
+    # 사이트에서 '관련 없음'으로 신고된 기사를 매체별로 세어, 3번 이상인 매체(스포츠 매체 제외)는 더 엄격하게 거른다
+    try:
+        reps = store._req("GET", "articles?select=source&post_status=eq.%EA%B4%80%EB%A0%A8%20%EC%97%86%EC%9D%8C"
+                                 "&channel_id=eq.naver_search&limit=5000").json()
+        from collections import Counter
+        reported = {k for k, v in Counter(r["source"] for r in reps).items() if v >= 3 and k not in SPORTS_OUTLETS}
+    except Exception as e:  # noqa: BLE001
+        print("신고 목록 실패:", e)
+        reported = set()
+    if reported:
+        print("신고 3회 이상 매체(엄격 적용):", ", ".join(sorted(reported)))
     for s in sources:
         if s["type"] == "naver":
             s["_names"] = names
+            s["_reported"] = reported
     logs = [run_source(store, s) for s in sources]
     total_new = sum(l["new_count"] for l in logs)
     failed = [l["channel_id"] for l in logs if l["status"] != "성공"]

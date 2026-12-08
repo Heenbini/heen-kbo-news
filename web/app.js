@@ -374,8 +374,34 @@ async function applyPicked(toRead) {
   } catch (e) { alertErr(e); }
 }
 $("#pickRead").addEventListener("click", () => applyPicked(true));
-$("#pickUnread").addEventListener("click", () => applyPicked(false));
-$("#pickClear").addEventListener("click", () => { picked.clear(); refreshPicks(); });
+$("#pickUnread").addEventListener("click", () => { closeMenu(); applyPicked(false); });
+$("#pickClear").addEventListener("click", () => { closeMenu(); picked.clear(); refreshPicks(); });
+const closeMenu = () => { $("#pickMenu").hidden = true; };
+$("#pickMore").addEventListener("click", (e) => { e.stopPropagation(); $("#pickMenu").hidden = !$("#pickMenu").hidden; });
+document.addEventListener("click", (e) => { if (!e.target.closest("#pickMenu")) closeMenu(); });
+
+// 숨기기 / 관련 없음 신고 — 목록에서 빠지고, 주소는 남겨 두어 같은 기사가 다시 수집되지 않는다
+async function hidePicked(status) {
+  closeMenu();
+  try {
+    const arts = await pickedArticles();
+    if (!arts.length) return;
+    const msg = status === "관련 없음"
+      ? `${arts.length}건을 '관련 없음'으로 신고할까요?\n목록에서 빠지고, 신고 내용은 거르기 규칙을 고칠 때 참고해요.`
+      : `${arts.length}건을 숨길까요? (수집 상태 탭 아래에서 되돌릴 수 있어요)`;
+    if (!confirm(msg)) return;
+    const ids = arts.map((a) => a.id);
+    for (let i = 0; i < ids.length; i += 400)
+      await api("/api/update", { method: "POST", body: { kind: "article", ids: ids.slice(i, i + 400), post_status: status } });
+    const gone = new Set(ids.map(String));
+    state.data.articles = state.data.articles.filter((a) => !gone.has(String(a.id)));
+    picked.clear();
+    render();
+    toast(status === "관련 없음" ? `${ids.length}건을 신고했어요` : `${ids.length}건을 숨겼어요`);
+  } catch (e) { alertErr(e); }
+}
+$("#pickHide").addEventListener("click", () => hidePicked("숨김"));
+$("#pickReport").addEventListener("click", () => hidePicked("관련 없음"));
 
 // 제목을 눌러 원문을 열면 그 기사만 읽음
 function markRead(arts) {
@@ -433,6 +459,32 @@ async function loadStatus() {
   const note = el("p", "muted", "‘주의: 24시간 신규 없음’은 그 채널에 새 기사가 없었다는 뜻이고, ‘경고’는 접속이나 수집 자체가 실패하고 있다는 뜻이에요. 비시즌에는 ‘주의’가 늘 수 있어요.");
   note.style.fontSize = "13px";
   v.replaceChildren(el("h2", "", "수집 상태"), sum, list, note);
+  loadHiddenList(v);
+}
+
+// 숨긴 기사·신고한 기사 목록 (되돌리기 가능)
+async function loadHiddenList(v) {
+  const d = await api("/api/articles?hidden=1&sort=latest&limit=100").catch(() => null);
+  if (!d) return;
+  const box = el("div", "hidlist");
+  box.append(el("h3", "", `숨긴 기사 · 신고한 기사 (${d.articles.length}${d.hasMore ? "+" : ""})`));
+  if (!d.articles.length) box.append(el("p", "muted", "없어요."));
+  for (const a of d.articles) {
+    const row = el("div", "hid");
+    const link = el("a", "", a.title); link.href = safeHref(a.url); link.target = "_blank"; link.rel = "noopener noreferrer";
+    const tag = el("span", `b ${a.post_status === "관련 없음" ? "rep" : ""}`, a.post_status === "관련 없음" ? "신고함" : "숨김");
+    const back = el("button", "link", "되돌리기");
+    back.addEventListener("click", async () => {
+      try {
+        await api("/api/update", { method: "POST", body: { kind: "article", id: a.id, post_status: "미확인" } });
+        row.remove(); toast("목록으로 되돌렸어요");
+      } catch (e) { alertErr(e); }
+    });
+    const meta = el("div", "meta"); meta.append(tag, el("span", "src", a.source), back);
+    row.append(link, meta);
+    box.append(row);
+  }
+  v.append(box);
 }
 
 // '지금 수집' — 누르면 버튼이 '수집 중'으로 바뀌고, 새 수집 기록이 들어오면 목록을 자동으로 새로 불러온다.

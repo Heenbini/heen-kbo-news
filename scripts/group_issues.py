@@ -55,7 +55,8 @@ def main() -> int:
     store = Store()
     since = (datetime.now(timezone.utc) - timedelta(hours=WINDOW_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")  # 주소에 + 가 들어가면 공백으로 바뀌므로 Z 표기
     arts = get("articles?select=id,title,teams,source,nature,issue_id,first_seen_at,published_at"
-               f"&first_seen_at=gte.{since}&order=first_seen_at.asc")
+               f"&first_seen_at=gte.{since}&order=first_seen_at.asc"
+               "&post_status=not.in.(%EC%88%A8%EA%B9%80,%EA%B4%80%EB%A0%A8%20%EC%97%86%EC%9D%8C)")  # 숨김·관련 없음 제외
     arts = [a for a in arts if not is_photo(a["title"])]  # 포토 기사는 이슈로 묶지 않음
     toks = {a["id"]: tokens(a["title"]) for a in arts}
     df = Counter(w for ts in toks.values() for w in ts)

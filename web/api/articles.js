@@ -1,5 +1,5 @@
 // 기사 목록 조회. 화면의 탭·필터가 이 주소에 조건을 붙여 부른다.
-import { db, guarded, safeText, STATUSES } from "./_lib.js";
+import { db, guarded, safeText, STATUSES, HIDDEN, NOT_HIDDEN } from "./_lib.js";
 
 const COLS = "id,url,title,source,author,published_at,first_seen_at,teams,category,nature,summary,importance,important_tags,post_status,blog_url,is_favorite,issue_id";
 
@@ -15,9 +15,13 @@ export default guarded(async (req, res) => {
   const q = req.query;
   const f = [`select=${COLS}`];
 
+  // 숨김·관련 없음은 기본 목록에서 빼고, hidden=1일 때만 그것들만 보여 준다
+  if (q.hidden === "1") f.push(`post_status=in.(${HIDDEN.map(encodeURIComponent).join(",")})`);
+  else f.push(NOT_HIDDEN);
+
   if (q.issue) {
     f.push(`issue_id=eq.${parseInt(q.issue, 10)}`);
-  } else {
+  } else if (q.hidden !== "1") {
     if (q.date) {
       const r = kstDayRange(q.date);
       if (r) f.push(`or=(and(published_at.gte.${r[0]},published_at.lt.${r[1]}),and(published_at.is.null,first_seen_at.gte.${r[0]},first_seen_at.lt.${r[1]}))`);
@@ -61,7 +65,7 @@ export default guarded(async (req, res) => {
   let issues = {};
   if (ids.length) {
     const rows = await db(`issues?select=id,title,post_status,blog_url,is_favorite,updated_at&id=in.(${ids.join(",")})`);
-    const counts = await db(`articles?select=issue_id,source&issue_id=in.(${ids.join(",")})`);
+    const counts = await db(`articles?select=issue_id,source&issue_id=in.(${ids.join(",")})&${NOT_HIDDEN}`);
     for (const r of rows) issues[r.id] = { ...r, count: 0, sources: new Set() };
     for (const c of counts) if (issues[c.issue_id]) { issues[c.issue_id].count++; issues[c.issue_id].sources.add(c.source); }
     for (const k in issues) issues[k].sources = issues[k].sources.size;
