@@ -1,4 +1,5 @@
 name: 채널 수집 테스트
+# 네이버 API 키 등록 후 재실행
 
 on:
   workflow_dispatch: {}
