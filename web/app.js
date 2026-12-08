@@ -26,8 +26,8 @@ function fmt(ts) {
   const d = new Date(ts);
   const diff = (Date.now() - d) / 60000;
   if (diff < 1) return "방금";
-  if (diff < 60) return `${Math.round(diff)}분 전`;
-  if (diff < 24 * 60) return `${Math.round(diff / 60)}시간 전`;
+  if (diff < 60) return `${Math.floor(diff)}분 전`;
+  if (diff < 24 * 60) return `${Math.floor(diff / 60)}시간 전`;
   return d.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 function el(tag, cls, text) {
