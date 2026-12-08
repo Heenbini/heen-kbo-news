@@ -2,7 +2,7 @@
 import { db, guarded } from "./_lib.js";
 
 export default guarded(async (req, res) => {
-  const channels = await db("channel_status?select=*&order=grp.asc,name.asc");
+  const channels = await db("channel_status?select=*&enabled=is.true&order=grp.asc,name.asc");
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const recent = await db(`articles?select=source&first_seen_at=gte.${since}`, { range: "0-4999" });
   const sources = {};
