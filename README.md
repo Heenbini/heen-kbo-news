@@ -1,4 +1,4 @@
-# kbo-news-collector
+# heen-kbo-news
 
 네이버 블로그 '흰이 로그'용 KBO 야구 뉴스 자동 수집·관리 사이트.
 

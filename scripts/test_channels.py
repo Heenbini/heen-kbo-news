@@ -25,7 +25,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
-UA = "KBONewsCollector/0.1 (+https://github.com/Heenbini/kbo-news-collector)"
+UA = "KBONewsCollector/0.1 (+https://github.com/Heenbini/heen-kbo-news)"
 TIMEOUT = 20
 FRESH_HOURS = 72  # 최신 기사가 이 시간 안이면 '최신 기사 확인'
 

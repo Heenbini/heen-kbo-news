@@ -4,7 +4,7 @@ import { guarded } from "./_lib.js";
 export default guarded(async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST만 가능" });
   const tok = process.env.GITHUB_TOKEN;
-  const repo = process.env.GITHUB_REPO || "Heenbini/kbo-news-collector";
+  const repo = process.env.GITHUB_REPO || "Heenbini/heen-kbo-news";
   if (!tok) return res.status(400).json({ error: "GITHUB_TOKEN 미설정", actions: `https://github.com/${repo}/actions/workflows/collect.yml` });
   const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/collect.yml/dispatches`, {
     method: "POST",
