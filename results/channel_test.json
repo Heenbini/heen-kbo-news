@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-08 10:56",
+  "ran_at": "2026-12-08 11:01",
   "results": [
     {
       "id": "yna_rss_sports",
@@ -22,7 +22,7 @@
         "여자농구 올스타 팬 투표 9일 시작…이이지마 2년 연속 1위 도전",
         "'대충 봐도 머리에 남는 삼성 라이온즈 상식' 출간"
       ],
-      "seconds": 3.0,
+      "seconds": 1.8,
       "result": "가능"
     },
     {
@@ -43,7 +43,7 @@
         "다루빗슈 복귀하면 내년 MLB 일본 선수 역대 최다 19명 활약"
       ],
       "page_text_chars": 24951,
-      "seconds": 1.2,
+      "seconds": 0.9,
       "result": "가능"
     },
     {
@@ -55,19 +55,19 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.newsis.com/RSS/sports.xml",
-      "bytes": 211876,
-      "items": 58,
-      "newest": "2026-12-08 10:46",
+      "bytes": 213750,
+      "items": 59,
+      "newest": "2026-12-08 10:54",
       "oldest": "2026-12-07 05:57",
       "fresh": true,
       "has_author": true,
       "baseball_items": 14,
       "samples": [
+        "프로축구 K리그, 최초 커스텀 공인구 발표…2027시즌부터 활용",
         "\"유럽도 가능\"…K리그 명장들이 유망주들에게 전한 진심",
-        "프로야구 삼성, 내부 FA 전병우 잡았다…4년 최대 14억원에 계약",
-        "박인비, 세계 골프 명예의 전당 헌액…한국 선수로는 박세리 이어 두 번째"
+        "프로야구 삼성, 내부 FA 전병우 잡았다…4년 최대 14억원에 계약"
       ],
-      "seconds": 2.4,
+      "seconds": 0.7,
       "result": "가능"
     },
     {
@@ -79,13 +79,13 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.newsis.com/sports/list/?cid=10500&scid=10501",
-      "bytes": 82967,
+      "bytes": 83197,
       "items": 0,
       "links_matched": 0,
       "samples": [],
-      "page_text_chars": 7563,
+      "page_text_chars": 7602,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 0.5,
+      "seconds": 1.1,
       "result": "내용 없음"
     },
     {
@@ -103,7 +103,7 @@
       "samples": [],
       "page_text_chars": 1549,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 1.2,
+      "seconds": 1.5,
       "result": "내용 없음"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://rss.news1.kr/rss/sports.xml",
       "robots": "robots.txt 없음/확인불가",
       "error": "ConnectionError: HTTPSConnectionPool(host='rss.news1.kr', port=443): Max retries exceeded with url: /rss/sports.xml (Caused by NameResolutionError(\"HTTPSConnection(host='rss.news1.kr', port=443): Fail",
-      "seconds": 6.2,
+      "seconds": 15.3,
       "result": "접속 실패"
     },
     {
@@ -135,7 +135,7 @@
         "ML 파업인데 못 기다렸을까, 왜 LG는 ‘ERA 4점대, 11패’ 외인 투수와 재계약했을까 [OSEN=한용"
       ],
       "page_text_chars": 5312,
-      "seconds": 2.9,
+      "seconds": 1.8,
       "result": "가능"
     },
     {
@@ -144,10 +144,20 @@
       "name": "스포츠조선 (야구 목록)",
       "type": "html",
       "url": "https://sports.chosun.com/baseball/",
-      "robots": "robots.txt 없음/확인불가",
-      "error": "SSLError: HTTPSConnectionPool(host='sports.chosun.com', port=443): Max retries exceeded with url: /baseball/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certifica",
-      "seconds": 7.3,
-      "result": "접속 실패"
+      "robots": "허용",
+      "http_status": 200,
+      "final_url": "https://www.sportschosun.com/baseball/",
+      "bytes": 95245,
+      "items": 20,
+      "links_matched": 20,
+      "samples": [
+        "KS 우승 찍고 떠난 페덱, KBO·NPB는 발판일 뿐?…美 매체 \"제구력 여전, 빅리그 유턴할 수도\"",
+        "'유혹'에 빠질라... '직장폐쇄'에 오프시즌 도핑마저 중지. 몰래 약물할까",
+        "[공식발표] '내부 단속 끝' 삼성, 원태인 이어 전병우와 4년 14억원 계약…\"삼성 왔을 때만 해도 FA할"
+      ],
+      "page_text_chars": 8461,
+      "seconds": 2.4,
+      "result": "가능"
     },
     {
       "id": "chosun_rss",
@@ -155,10 +165,12 @@
       "name": "스포츠조선 (RSS 추정)",
       "type": "rss",
       "url": "https://sports.chosun.com/rss/baseball.xml",
-      "robots": "robots.txt 없음/확인불가",
-      "error": "SSLError: HTTPSConnectionPool(host='sports.chosun.com', port=443): Max retries exceeded with url: /rss/baseball.xml (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] ce",
-      "seconds": 6.8,
-      "result": "접속 실패"
+      "robots": "허용",
+      "http_status": 404,
+      "final_url": "https://www.sportschosun.com/rss/baseball.xml",
+      "bytes": 21894,
+      "seconds": 1.1,
+      "result": "주소 없음"
     },
     {
       "id": "spotv_rss_all",
@@ -170,7 +182,7 @@
       "http_status": 404,
       "final_url": "https://www.spotvnews.co.kr/rss/allArticle.xml",
       "bytes": 2,
-      "seconds": 1.7,
+      "seconds": 1.2,
       "result": "주소 없음"
     },
     {
@@ -182,16 +194,16 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.spotvnews.co.kr/news/articleList.html?sc_section_code=S1N2&view_type=sm",
-      "bytes": 107875,
-      "items": 27,
-      "links_matched": 27,
+      "bytes": 107886,
+      "items": 26,
+      "links_matched": 26,
       "samples": [
         "[오피셜] 삼성 또 FA 선수 잡았다! 전병우와 4년 최대 14억 계약…\"원소속팀 잔류 너무 기뻐\" [스포티",
         "\"내가 어딜 가겠나, KIA밖에 없다\" 김도영+정해영이 잡아달라 애원…김태군 \"또 우승하겠다\" [스포티비뉴스",
         "삼성 KS 우승 주역 마침내 결혼…국가대표 신부와 2년 열애 끝에 백년가약 \"누구보다 내 생활을 잘 이해하는"
       ],
       "page_text_chars": 8015,
-      "seconds": 0.9,
+      "seconds": 0.8,
       "result": "가능"
     },
     {
@@ -203,30 +215,17 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.xportsnews.com/sports/baseball",
-      "bytes": 34329,
+      "bytes": 34311,
       "items": 24,
       "links_matched": 24,
       "samples": [
+        "'와' 한화, 36년 만에 새 역사 쓰나? 신인왕 포수 8일 GG 동반 수상 도전→'양강' 15년 독재 체제",
         "\"오면 좋죠\" KIA 슈퍼스타의 공개 구애…\"창기 형과 같이 야구해보고 싶어요\" [청담동 현장] 2026.1",
-        "'3년 25억 쾅' KIA와 동행 이어가는 베테랑 안방마님…\"너무 홀가분합니다\" [인터뷰] 2026.12.0",
-        "'이럴 수가' KIA, 김호령 잔류 결론 시간 더 걸린다? \"이번 주 넘어갈 수도…아직 대면 협상 못 해\" "
+        "'3년 25억 쾅' KIA와 동행 이어가는 베테랑 안방마님…\"너무 홀가분합니다\" [인터뷰] 2026.12.0"
       ],
       "page_text_chars": 2022,
-      "seconds": 2.1,
+      "seconds": 1.4,
       "result": "가능"
-    },
-    {
-      "id": "sportsseoul_list_baseball",
-      "group": "언론사",
-      "name": "스포츠서울 (야구 목록)",
-      "type": "html",
-      "url": "https://www.sportsseoul.com/news/baseball",
-      "robots": "허용",
-      "http_status": 404,
-      "final_url": "https://www.sportsseoul.com/news/baseball",
-      "bytes": 27742,
-      "seconds": 2.0,
-      "result": "주소 없음"
     },
     {
       "id": "isplus_rss_all",
@@ -238,7 +237,7 @@
       "http_status": 502,
       "final_url": "https://isplus.com/rss",
       "bytes": 15,
-      "seconds": 1.8,
+      "seconds": 1.1,
       "result": "서버 오류"
     },
     {
@@ -251,7 +250,7 @@
       "http_status": 502,
       "final_url": "https://isplus.com/article/list/isp_SC002002000",
       "bytes": 15,
-      "seconds": 0.9,
+      "seconds": 0.6,
       "result": "서버 오류"
     },
     {
@@ -263,7 +262,7 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.starnewskorea.com/sports/baseball",
-      "bytes": 164566,
+      "bytes": 165337,
       "items": 13,
       "links_matched": 13,
       "samples": [
@@ -272,7 +271,7 @@
         "\"같이 야구도 해보고 싶다\" 45홈런 MVP 김도영도 바라는 FA 홍창기 KIA행, 출루왕에게 배우고 싶은 "
       ],
       "page_text_chars": 1951,
-      "seconds": 0.4,
+      "seconds": 0.8,
       "result": "가능"
     },
     {
@@ -284,18 +283,18 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.mydaily.co.kr/kbo_rss.xml",
-      "bytes": 814915,
+      "bytes": 808135,
       "items": 100,
-      "newest": "2026-12-08 10:40",
-      "oldest": "2026-12-04 08:10",
+      "newest": "2026-12-08 10:51",
+      "oldest": "2026-12-04 08:41",
       "fresh": true,
       "has_author": true,
       "samples": [
+        "[공식 발표] 전병우, 삼성과 4년 총액 14억원에 FA 계약 체결! \"삼성서 계속 뛸 수 있어 너무 기뻐\"",
         "“(박)찬호 형 어려운 타구 잘 잡고 쉬운 타구 실수한다고 하는데…” 김도영의 유격수 롤모델은 황소개구리라고",
-        "'운명의 장난인가' 최형우 영입 정확히 1년 뒤 구자욱이 떠났다, KIA 느낀 GG 아이러니 삼성도 느낄까",
-        "“FA가 어떤 느낌일지 궁금해, ‘12시 땡’ 하면 연락 온다고 하던데…” KIA 슈퍼스타 김도영에겐 남의 "
+        "'운명의 장난인가' 최형우 영입 정확히 1년 뒤 구자욱이 떠났다, KIA 느낀 GG 아이러니 삼성도 느낄까"
       ],
-      "seconds": 4.6,
+      "seconds": 3.6,
       "result": "가능"
     },
     {
@@ -307,18 +306,18 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://sports.khan.co.kr/rss/baseball_korea-baseball",
-      "bytes": 31765,
+      "bytes": 31743,
       "items": 30,
-      "newest": "2026-12-08 10:38",
-      "oldest": "2026-12-05 13:35",
+      "newest": "2026-12-08 11:01",
+      "oldest": "2026-12-05 14:14",
       "fresh": true,
       "has_author": true,
       "samples": [
+        "최형우 100억→구자욱 308억, 10년 만에 3배 폭발한 FA 계약 규모에도 칼 겨누지 못하는 샐러리캡의 ",
         "[오피셜]전병우, 삼성 남는다…‘4년 14억원’ FA 계약",
-        "락아웃 ML발 ‘로또 외인’ 없었다?…LG가 톨허스트를 다시 잡은 이유",
-        "홍준표 “원태인, 참 건실하고 바른 청년…구자욱과 대비”"
+        "락아웃 ML발 ‘로또 외인’ 없었다?…LG가 톨허스트를 다시 잡은 이유"
       ],
-      "seconds": 1.5,
+      "seconds": 1.0,
       "result": "가능"
     },
     {
@@ -328,7 +327,7 @@
       "type": "html",
       "url": "https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx",
       "robots": "robots.txt에서 차단",
-      "seconds": 1.0,
+      "seconds": 0.6,
       "result": "사이트 규칙상 차단"
     },
     {
@@ -351,7 +350,7 @@
       "http_status": 403,
       "final_url": "https://www.wbsc.org/feed/rss",
       "bytes": 919,
-      "seconds": 0.4,
+      "seconds": 0.3,
       "result": "접근 거부"
     },
     {
@@ -369,7 +368,7 @@
       "samples": [],
       "page_text_chars": 9460,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 2.7,
+      "seconds": 1.5,
       "result": "내용 없음"
     },
     {
@@ -379,9 +378,16 @@
       "type": "html",
       "url": "https://www.lgtwins.com/",
       "robots": "robots.txt 없음/확인불가",
-      "error": "SSLError: HTTPSConnectionPool(host='www.lgtwins.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify f",
-      "seconds": 7.8,
-      "result": "접속 실패"
+      "http_status": 200,
+      "final_url": "https://www.lgtwins.com/",
+      "bytes": 84878,
+      "items": 0,
+      "links_matched": 2,
+      "samples": [],
+      "page_text_chars": 1616,
+      "note": "사이트가 빠뜨린 중간 인증서를 보완해서 접속(검증 유지) / 기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
+      "seconds": 2.2,
+      "result": "내용 없음"
     },
     {
       "id": "team_kt",
@@ -398,7 +404,7 @@
       "samples": [],
       "page_text_chars": 63,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 2.1,
+      "seconds": 1.6,
       "result": "내용 없음"
     },
     {
@@ -416,7 +422,7 @@
       "samples": [],
       "page_text_chars": 48,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 0.6,
+      "seconds": 1.0,
       "result": "내용 없음"
     },
     {
@@ -429,7 +435,7 @@
       "http_status": 403,
       "final_url": "https://www.doosanbears.com/",
       "bytes": 118,
-      "seconds": 1.2,
+      "seconds": 0.9,
       "result": "접근 거부"
     },
     {
@@ -447,7 +453,7 @@
       "samples": [],
       "page_text_chars": 4847,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 1.5,
+      "seconds": 1.1,
       "result": "내용 없음"
     },
     {
@@ -459,8 +465,8 @@
       "robots": "robots.txt 없음/확인불가",
       "http_status": 403,
       "final_url": "https://www.giantsclub.com/",
-      "bytes": 944,
-      "seconds": 0.3,
+      "bytes": 943,
+      "seconds": 0.6,
       "result": "접근 거부"
     },
     {
@@ -473,7 +479,7 @@
       "http_status": 403,
       "final_url": "https://www.ncdinos.com/",
       "bytes": 118,
-      "seconds": 1.3,
+      "seconds": 0.9,
       "result": "접근 거부"
     },
     {
@@ -491,7 +497,7 @@
       "samples": [],
       "page_text_chars": 54,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 2.3,
+      "seconds": 1.7,
       "result": "내용 없음"
     },
     {
@@ -501,7 +507,7 @@
       "type": "html",
       "url": "https://www.heroesbaseball.co.kr/",
       "robots": "robots.txt에서 차단",
-      "seconds": 2.6,
+      "seconds": 2.2,
       "result": "사이트 규칙상 차단"
     },
     {
@@ -531,7 +537,7 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%ED%95%9C%ED%99%94%EC%9D%B4%EA%B8%80%EC%8A%A4+when:1d&hl=ko&gl=KR&ceid=KR:ko",
       "robots": "robots.txt에서 차단",
-      "seconds": 0.0,
+      "seconds": 0.1,
       "result": "사이트 규칙상 차단"
     },
     {
@@ -543,6 +549,208 @@
       "robots": "robots.txt에서 차단",
       "seconds": 0.0,
       "result": "사이트 규칙상 차단"
+    },
+    {
+      "id": "disc_sportsseoul",
+      "group": "주소탐색",
+      "name": "스포츠서울 첫 화면 탐색",
+      "type": "discover",
+      "url": "https://www.sportsseoul.com/",
+      "robots": "허용",
+      "http_status": 200,
+      "final_url": "https://www.sportsseoul.com/",
+      "bytes": 133176,
+      "items": 2,
+      "feeds": [],
+      "menu_links": [
+        "야구 → https://www.sportsseoul.com/sports/baseball",
+        "야구 → https://vod.sportsseoul.com/ytBaseball"
+      ],
+      "samples": [
+        "야구 → https://www.sportsseoul.com/sports/baseball",
+        "야구 → https://vod.sportsseoul.com/ytBaseball"
+      ],
+      "seconds": 1.8,
+      "result": "탐색 완료"
+    },
+    {
+      "id": "disc_news1",
+      "group": "주소탐색",
+      "name": "뉴스1 첫 화면 탐색",
+      "type": "discover",
+      "url": "https://www.news1.kr/",
+      "robots": "허용",
+      "http_status": 200,
+      "final_url": "https://www.news1.kr/",
+      "bytes": 964836,
+      "items": 5,
+      "feeds": [],
+      "menu_links": [
+        " → https://www.news1.kr/sports/baseball/6379481",
+        " → https://www.news1.kr/sports/baseball/6379437",
+        "[뉴스1 PICK] '슈퍼스타' 김도영, 일구대상 수상 → https://www.news1.kr/sports/baseball/6378439",
+        "야구 → https://www.news1.kr/sports/baseball",
+        "해외야구 → https://www.news1.kr/sports/overseas-baseball"
+      ],
+      "samples": [
+        " → https://www.news1.kr/sports/baseball/6379481",
+        " → https://www.news1.kr/sports/baseball/6379437",
+        "[뉴스1 PICK] '슈퍼스타' 김도영, 일구대상 수상 → https://www.news1.kr/sports/baseball/6378439"
+      ],
+      "seconds": 1.3,
+      "result": "탐색 완료"
+    },
+    {
+      "id": "disc_chosun",
+      "group": "주소탐색",
+      "name": "스포츠조선 첫 화면 탐색",
+      "type": "discover",
+      "url": "https://sports.chosun.com/",
+      "robots": "허용",
+      "http_status": 200,
+      "final_url": "https://www.sportschosun.com/",
+      "bytes": 123457,
+      "items": 24,
+      "feeds": [
+        "https://www.sportschosun.com/rss/index_all.htm",
+        "https://www.sportschosun.com/rss/index_enter.htm",
+        "https://www.sportschosun.com/rss/index_bs.htm",
+        "https://www.sportschosun.com/rss/index_sc.htm",
+        "https://www.sportschosun.com/rss/index_bb.htm",
+        "https://www.sportschosun.com/rss/index_vb.htm",
+        "https://www.sportschosun.com/rss/index_gf.htm",
+        "https://www.sportschosun.com/rss/index_other.htm",
+        "https://www.sportschosun.com/rss/index_life.htm"
+      ],
+      "menu_links": [
+        "야구 → https://www.sportschosun.com/baseball/",
+        " → https://www.sportschosun.com/baseball/2026-12-08/202612080100047540003526",
+        "'김도영 잡은 역사적 1구' 짧지만 강력했던 임팩트,  → https://www.sportschosun.com/baseball/2026-12-08/202612080100046920003491",
+        "'韓 야구 걱정 늘었다' 최정 김하성 KK, 日 160 → https://www.sportschosun.com/baseball/2026-12-08/202612080100046940003492",
+        " → https://www.sportschosun.com/baseball/2026-12-07/202612080100046380003457",
+        " → https://www.sportschosun.com/baseball/2026-12-08/202612080100048570003631",
+        "'내부 단속 끝' 삼성, 원태인 이어 전병우와 4년 1 → https://www.sportschosun.com/baseball/2026-12-08/202612080100048490003626",
+        "스쿠벌 떠난 다저스, 새 에이스는 오타니-야마모토 아닌 → https://www.sportschosun.com/baseball/2026-12-08/202612080100048010003599",
+        "읽다 울컥하는 품격 작별! \"일본에서도 삼성 응원할 것 → https://www.sportschosun.com/baseball/2026-12-08/202612080100047890003591",
+        "초대박! \"선수 전성기는 짧다\" 日 FA 자격 취득 ' → https://www.sportschosun.com/baseball/2026-12-08/202612080100047070003500",
+        " → https://www.sportschosun.com/baseball/2026-12-07/202612070100046780003480",
+        " → https://www.sportschosun.com/baseball/2026-12-08/202612080100048260003613",
+        "프로야구 → https://www.sportschosun.com/baseball/?action=kbo",
+        "아마야구 → https://www.sportschosun.com/baseball/?action=kbaseball",
+        "MLB → https://www.sportschosun.com/baseball/?action=mlb"
+      ],
+      "samples": [
+        "https://www.sportschosun.com/rss/index_all.htm",
+        "https://www.sportschosun.com/rss/index_enter.htm",
+        "https://www.sportschosun.com/rss/index_bs.htm",
+        "야구 → https://www.sportschosun.com/baseball/",
+        " → https://www.sportschosun.com/baseball/2026-12-08/202612080100047540003526",
+        "'김도영 잡은 역사적 1구' 짧지만 강력했던 임팩트,  → https://www.sportschosun.com/baseball/2026-12-08/202612080100046920003491"
+      ],
+      "seconds": 1.5,
+      "result": "탐색 완료"
+    },
+    {
+      "id": "disc_isplus",
+      "group": "주소탐색",
+      "name": "일간스포츠 첫 화면 탐색",
+      "type": "discover",
+      "url": "https://isplus.com/",
+      "robots": "robots.txt 없음/확인불가",
+      "http_status": 502,
+      "final_url": "https://isplus.com/",
+      "bytes": 15,
+      "seconds": 0.6,
+      "result": "탐색 실패"
+    },
+    {
+      "id": "disc_starnews",
+      "group": "주소탐색",
+      "name": "스타뉴스 첫 화면 탐색",
+      "type": "discover",
+      "url": "https://www.starnewskorea.com/",
+      "robots": "허용",
+      "http_status": 200,
+      "final_url": "https://www.starnewskorea.com/",
+      "bytes": 359656,
+      "items": 2,
+      "feeds": [],
+      "menu_links": [
+        "스포츠 야구 → https://www.starnewskorea.com/sports/2026/12/08/2026120722521925514",
+        "스포츠 → https://www.starnewskorea.com/sports/baseball"
+      ],
+      "samples": [
+        "스포츠 야구 → https://www.starnewskorea.com/sports/2026/12/08/2026120722521925514",
+        "스포츠 → https://www.starnewskorea.com/sports/baseball"
+      ],
+      "seconds": 0.9,
+      "result": "탐색 완료"
+    },
+    {
+      "id": "disc_spotv",
+      "group": "주소탐색",
+      "name": "SPOTV NEWS 첫 화면 탐색",
+      "type": "discover",
+      "url": "https://www.spotvnews.co.kr/",
+      "robots": "허용",
+      "http_status": 200,
+      "final_url": "https://www.spotvnews.co.kr/",
+      "bytes": 160515,
+      "items": 14,
+      "feeds": [],
+      "menu_links": [
+        "야구 → https://www.spotvnews.co.kr/news/articleList.html?sc_section_code=S1N2&view_type=sm",
+        "해외야구 → https://www.spotvnews.co.kr/news/articleList.html?sc_section_code=S1N3&view_type=sm",
+        "KBO → https://www.spotvnews.co.kr/news/articleList.html?sc_sub_section_code=S2N80&view_type=sm",
+        "아마야구 → https://www.spotvnews.co.kr/news/articleList.html?sc_sub_section_code=S2N81&view_type=sm",
+        "야구일반 → https://www.spotvnews.co.kr/news/articleList.html?sc_sub_section_code=S2N96&view_type=sm",
+        "일본야구 → https://www.spotvnews.co.kr/news/articleList.html?sc_sub_section_code=S2N79&view_type=sm",
+        "고교야구 → https://www.spotvnews.co.kr/search?q=%EA%B3%A0%EA%B5%90%EC%95%BC%EA%B5%AC",
+        "KBO [오피셜] 삼성 또 FA 선수 잡았다! 전병우와 → https://www.spotvnews.co.kr/news/articleView.html?idxno=1024103",
+        "KBO 삼성 KS 우승 주역 마침내 결혼…국가대표 신부 → https://www.spotvnews.co.kr/news/articleView.html?idxno=1024013",
+        "KBO 김도영 상 받는데 KIA 단장이 시상식 불참…그 → https://www.spotvnews.co.kr/news/articleView.html?idxno=1024054",
+        "KBO '초대형 트레이드로 KIA행' 불펜 기대주는 2 → https://www.spotvnews.co.kr/news/articleView.html?idxno=1023876",
+        "KBO '홈런→홈런→홈런' 작년엔 우승하더니… 롯데 7 → https://www.spotvnews.co.kr/news/articleView.html?idxno=1023868",
+        "KBO '195억 계약' 원태인이 쏜다! 후배들 위해  → https://www.spotvnews.co.kr/news/articleView.html?idxno=1024042",
+        "KBO 폰세의 재림인가…한화 154km 새 외국인 에이 → https://www.spotvnews.co.kr/news/articleView.html?idxno=1023789"
+      ],
+      "samples": [
+        "야구 → https://www.spotvnews.co.kr/news/articleList.html?sc_section_code=S1N2&view_type=sm",
+        "해외야구 → https://www.spotvnews.co.kr/news/articleList.html?sc_section_code=S1N3&view_type=sm",
+        "KBO → https://www.spotvnews.co.kr/news/articleList.html?sc_sub_section_code=S2N80&view_type=sm"
+      ],
+      "seconds": 1.0,
+      "result": "탐색 완료"
+    },
+    {
+      "id": "naver_hanwha",
+      "group": "교차검증",
+      "name": "네이버 뉴스검색 API (한화이글스)",
+      "type": "naver_api",
+      "url": "",
+      "skipped": "네이버 API 키 미설정 — 키를 넣으면 자동으로 테스트됨",
+      "seconds": 0.0,
+      "result": "건너뜀"
+    },
+    {
+      "id": "naver_kbo",
+      "group": "교차검증",
+      "name": "네이버 뉴스검색 API (프로야구)",
+      "type": "naver_api",
+      "url": "",
+      "skipped": "네이버 API 키 미설정 — 키를 넣으면 자동으로 테스트됨",
+      "seconds": 0.0,
+      "result": "건너뜀"
+    },
+    {
+      "id": "naver_fa",
+      "group": "교차검증",
+      "name": "네이버 뉴스검색 API (KBO FA 계약)",
+      "type": "naver_api",
+      "url": "",
+      "skipped": "네이버 API 키 미설정 — 키를 넣으면 자동으로 테스트됨",
+      "seconds": 0.0,
+      "result": "건너뜀"
     }
   ]
 }
