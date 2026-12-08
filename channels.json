@@ -1,0 +1,55 @@
+{
+  "_설명": "수집 후보 채널 목록. type: rss(=RSS/Atom 피드), html(=기사 목록 페이지). article_pattern은 html 목록에서 기사 링크를 골라내는 정규식. baseball_only=false인 피드는 야구 키워드로 걸러낸 개수도 함께 셉니다. 아직 검증되지 않은 주소도 일부러 넣어두었고, 테스트 결과로 살릴지 정합니다.",
+  "channels": [
+    {"id": "yna_rss_sports", "group": "언론사", "name": "연합뉴스 (스포츠 RSS)", "type": "rss", "url": "https://www.yna.co.kr/rss/sports.xml", "baseball_only": false},
+    {"id": "yna_list_baseball", "group": "언론사", "name": "연합뉴스 (야구 목록)", "type": "html", "url": "https://www.yna.co.kr/sports/baseball", "article_pattern": "/view/AKR\\d+"},
+
+    {"id": "newsis_rss_sports", "group": "언론사", "name": "뉴시스 (스포츠 RSS)", "type": "rss", "url": "https://www.newsis.com/RSS/sports.xml", "baseball_only": false},
+    {"id": "newsis_list_baseball", "group": "언론사", "name": "뉴시스 (야구 목록)", "type": "html", "url": "https://www.newsis.com/sports/list/?cid=10500&scid=10501", "article_pattern": "/view/\\?id=NISX\\d+"},
+
+    {"id": "news1_list_baseball", "group": "언론사", "name": "뉴스1 (야구 목록)", "type": "html", "url": "https://www.news1.kr/sports/baseball", "article_pattern": "/sports/baseball/\\d+"},
+    {"id": "news1_rss_sports", "group": "언론사", "name": "뉴스1 (스포츠 RSS 추정)", "type": "rss", "url": "https://rss.news1.kr/rss/sports.xml", "baseball_only": false},
+
+    {"id": "osen_list_baseball", "group": "언론사", "name": "OSEN (야구 목록)", "type": "html", "url": "https://www.osen.co.kr/baseball", "article_pattern": "/article/G\\d+"},
+
+    {"id": "chosun_list_baseball", "group": "언론사", "name": "스포츠조선 (야구 목록)", "type": "html", "url": "https://sports.chosun.com/baseball/", "article_pattern": "/(baseball|sports)/\\d{4}-\\d{2}-\\d{2}/\\d+|/news/\\d+"},
+    {"id": "chosun_rss", "group": "언론사", "name": "스포츠조선 (RSS 추정)", "type": "rss", "url": "https://sports.chosun.com/rss/baseball.xml", "baseball_only": true},
+
+    {"id": "spotv_rss_all", "group": "언론사", "name": "SPOTV NEWS (전체 RSS)", "type": "rss", "url": "https://www.spotvnews.co.kr/rss/allArticle.xml", "baseball_only": false},
+    {"id": "spotv_list_baseball", "group": "언론사", "name": "SPOTV NEWS (야구 목록)", "type": "html", "url": "https://www.spotvnews.co.kr/news/articleList.html?sc_section_code=S1N2&view_type=sm", "article_pattern": "articleView\\.html\\?idxno=\\d+"},
+
+    {"id": "xports_list_baseball", "group": "언론사", "name": "엑스포츠뉴스 (야구 목록)", "type": "html", "url": "https://www.xportsnews.com/sports/baseball", "article_pattern": "/article/\\d+"},
+
+    {"id": "sportsseoul_list_baseball", "group": "언론사", "name": "스포츠서울 (야구 목록)", "type": "html", "url": "https://www.sportsseoul.com/news/baseball", "article_pattern": "/news/read/\\d+"},
+
+    {"id": "isplus_rss_all", "group": "언론사", "name": "일간스포츠 (전체 RSS)", "type": "rss", "url": "https://isplus.com/rss", "baseball_only": false},
+    {"id": "isplus_list_baseball", "group": "언론사", "name": "일간스포츠 (프로야구 목록)", "type": "html", "url": "https://isplus.com/article/list/isp_SC002002000", "article_pattern": "/article/view/isp\\d+"},
+
+    {"id": "starnews_list_baseball", "group": "언론사", "name": "스타뉴스 (야구 목록 추정)", "type": "html", "url": "https://www.starnewskorea.com/sports/baseball", "article_pattern": "/sports/\\d{4}/\\d{2}/\\d{2}/\\d+"},
+
+    {"id": "mydaily_rss_kbo", "group": "언론사(추가)", "name": "마이데일리 (KBO RSS)", "type": "rss", "url": "https://mydaily.co.kr/kbo_rss.xml", "baseball_only": true},
+    {"id": "sportskhan_rss_kbo", "group": "언론사(추가)", "name": "스포츠경향 (국내야구 RSS)", "type": "rss", "url": "https://sports.khan.co.kr/rss/baseball_korea-baseball", "baseball_only": true},
+
+    {"id": "kbo_news_list", "group": "공식", "name": "KBO 공식 (뉴스 목록)", "type": "html", "url": "https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx", "article_pattern": "View\\.aspx\\?bdSe=\\d+"},
+    {"id": "kbo_notice_list", "group": "공식", "name": "KBO 공식 (공지사항)", "type": "html", "url": "https://www.koreabaseball.com/MediaNews/Notice/List.aspx", "article_pattern": "View\\.aspx\\?bdSe=\\d+"},
+    {"id": "wbsc_rss", "group": "공식", "name": "WBSC (RSS)", "type": "rss", "url": "https://www.wbsc.org/feed/rss", "baseball_only": false},
+
+    {"id": "team_hanwha", "group": "구단", "name": "한화 이글스 홈페이지", "type": "html", "url": "https://www.hanwhaeagles.co.kr/", "article_pattern": "(news|notice|press|board)"},
+    {"id": "team_lg", "group": "구단", "name": "LG 트윈스 홈페이지", "type": "html", "url": "https://www.lgtwins.com/", "article_pattern": "(news|notice|press|board)"},
+    {"id": "team_kt", "group": "구단", "name": "KT 위즈 홈페이지", "type": "html", "url": "https://www.ktwiz.co.kr/", "article_pattern": "(news|notice|press|board)"},
+    {"id": "team_samsung", "group": "구단", "name": "삼성 라이온즈 홈페이지", "type": "html", "url": "https://www.samsunglions.com/", "article_pattern": "(news|notice|press|board)"},
+    {"id": "team_doosan", "group": "구단", "name": "두산 베어스 홈페이지", "type": "html", "url": "https://www.doosanbears.com/", "article_pattern": "(news|notice|press|board)"},
+    {"id": "team_ssg", "group": "구단", "name": "SSG 랜더스 홈페이지", "type": "html", "url": "https://www.ssglanders.com/", "article_pattern": "(news|notice|press|board)"},
+    {"id": "team_lotte", "group": "구단", "name": "롯데 자이언츠 홈페이지", "type": "html", "url": "https://www.giantsclub.com/", "article_pattern": "(news|notice|press|board)"},
+    {"id": "team_nc", "group": "구단", "name": "NC 다이노스 홈페이지", "type": "html", "url": "https://www.ncdinos.com/", "article_pattern": "(news|notice|press|board)"},
+    {"id": "team_kia", "group": "구단", "name": "KIA 타이거즈 홈페이지", "type": "html", "url": "https://tigers.co.kr/", "article_pattern": "(news|notice|press|board)"},
+    {"id": "team_kiwoom", "group": "구단", "name": "키움 히어로즈 홈페이지", "type": "html", "url": "https://www.heroesbaseball.co.kr/", "article_pattern": "(news|notice|press|board)"},
+
+    {"id": "yt_eagles", "group": "유튜브", "name": "한화 Eagles TV (유튜브 RSS)", "type": "rss", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCdq4Ji3772xudYRUatdzRrg", "baseball_only": true},
+
+    {"id": "insta_hanwha", "group": "SNS", "name": "한화 인스타그램 (접근 확인용)", "type": "html", "url": "https://www.instagram.com/hanwhaeagles_soori/", "article_pattern": "/p/[A-Za-z0-9_-]+"},
+
+    {"id": "gnews_hanwha", "group": "교차검증", "name": "구글뉴스 검색 RSS (한화이글스)", "type": "rss", "url": "https://news.google.com/rss/search?q=%ED%95%9C%ED%99%94%EC%9D%B4%EA%B8%80%EC%8A%A4+when:1d&hl=ko&gl=KR&ceid=KR:ko", "baseball_only": true},
+    {"id": "gnews_kbo", "group": "교차검증", "name": "구글뉴스 검색 RSS (KBO)", "type": "rss", "url": "https://news.google.com/rss/search?q=KBO+when:1d&hl=ko&gl=KR&ceid=KR:ko", "baseball_only": true}
+  ]
+}
