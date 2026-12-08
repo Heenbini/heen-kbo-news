@@ -52,7 +52,7 @@ def tokens(title: str) -> set[str]:
 
 def main() -> int:
     store = Store()
-    since = (datetime.now(timezone.utc) - timedelta(hours=WINDOW_HOURS)).isoformat()
+    since = (datetime.now(timezone.utc) - timedelta(hours=WINDOW_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")  # 주소에 + 가 들어가면 공백으로 바뀌므로 Z 표기
     arts = get("articles?select=id,title,teams,source,nature,issue_id,first_seen_at,published_at"
                f"&first_seen_at=gte.{since}&order=first_seen_at.asc")
     toks = {a["id"]: tokens(a["title"]) for a in arts}

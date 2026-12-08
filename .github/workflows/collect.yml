@@ -32,7 +32,10 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: 수집 실행
-        run: python scripts/collect.py
+        run: |
+          set -o pipefail
+          mkdir -p results
+          python scripts/collect.py 2>&1 | tee results/last_run.log
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
@@ -40,7 +43,9 @@ jobs:
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
 
       - name: 같은 사건 기사 묶기
-        run: python scripts/group_issues.py
+        run: |
+          set -o pipefail
+          python scripts/group_issues.py 2>&1 | tee -a results/last_run.log
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
@@ -59,3 +64,13 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+
+      - name: 실패 기록 남기기 (수동 실행 때만)
+        if: failure() && github.event_name != 'schedule'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp results/last_run.log results/last_failure.log 2>/dev/null || echo "로그 없음" > results/last_failure.log
+          git add results/last_failure.log
+          git commit -m "수집 실패 기록" || true
+          git pull --rebase -q origin main && git push
