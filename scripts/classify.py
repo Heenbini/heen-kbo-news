@@ -12,7 +12,7 @@ BASEBALL_WORDS = [
     "야구", "KBO", "이글스", "트윈스", "위즈", "라이온즈", "베어스", "랜더스", "자이언츠",
     "다이노스", "타이거즈", "히어로즈", "투수", "타자", "홈런", "마운드", "불펜", "포수",
     "내야수", "외야수", "유격수", "선발", "타율", "평균자책", "세이브", "WBSC", "APBC",
-    "프리미어12", "WBC", "퓨처스", "드래프트", "골든글러브", "한국시리즈", "MLB", "메이저리그",
+    "프리미어12", "프리미어 12", "WBC", "퓨처스", "드래프트", "골든글러브", "한국시리즈", "MLB", "메이저리그",
 ]
 
 TEAMS = {
@@ -77,25 +77,62 @@ MOVE_WORDS = ["FA", "잔류", "계약", "영입", "방출", "트레이드", "감
 DIGEST = re.compile(r"[\[【<]\s*[^\]】>]*(브리핑|경제|산업|증시|증권|마켓|부동산|유통|재계|금융|IT|게임|이슈 ?종합|오늘의)[^\]】>]*[\]】>]")
 # 구단 모기업 계열사 이름 (예: LG전자, 롯데이노베이트) — 구단명으로 치지 않음
 CORP = re.compile(r"(한화|LG|KT|kt|삼성|두산|SSG|롯데|NC|기아|KIA|키움)\s?(전자|화학|유플러스|생활건강|디스플레이|이노텍|에너지|그룹|증권|건설|물산|생명|화재|카드|중공업|바이오|제약|이노베이트|웰스토리|푸드|칠성|마트|백화점|쇼핑|하이마트|캐피탈|에어로스페이스|오션|솔루션|시스템|SDI|SDS|중앙연구소|글로벌|엔씨|소프트|모비스|자동차|스틸|케미칼|정보통신|텔레콤|은행|손해보험|이마트|닷컴|ENM|씨엔씨|건설부문)")
-NOT_BASEBALL = ["e스포츠", "LCK", "롤드컵", "증권", "그룹 회장", "OTT", "주가", "실적", "공시"]
+NOT_BASEBALL = ["e스포츠", "LCK", "롤드컵", "증권", "그룹 회장", "OTT", "증시", "실적", "공시", "이노베이트", "코튼시드", "계열사", "MICE", "마이스"]
 
 
-def is_baseball_strict(title: str, summary: str | None = "") -> bool:
-    """네이버 검색 결과용. 회사 이름이 구단명과 같은 경제 기사, 묶음 브리핑 등을 거른다.
+# 스포츠 전문 매체 — 소개글에 확실한 야구 단어가 있으면 제목에 단서가 없어도 받아 줌
+SPORTS_OUTLETS = {"OSEN", "스포츠조선", "SPOTV NEWS", "엑스포츠뉴스", "스포츠서울", "일간스포츠", "스타뉴스",
+                  "마이데일리", "스포츠경향", "스포츠동아", "스포탈코리아", "mhnse.com", "sportsworldi.com",
+                  "spochoo.com", "maniareport.com", "dailysportshankook.co.kr", "stoo.com"}
+# 제목에 있으면 스포츠 기사일 가능성이 큰 말 (소개글의 확실한 야구 단어와 함께 있을 때만 인정)
+SPORT_TITLE_WORDS = ["MVP", "GG", "황금장갑", "골든", "시상식", "신인왕", "타격왕", "한일전", "빅리거", "베이스볼",
+                     "스토브리그", "구단", "연봉", "선수", "시즌", "감독", "코치", "계약", "잔류", "영입", "방출",
+                     "이적", "트레이드", "FA", "은퇴", "캠프", "부상", "엔트리", "대표팀", "NPB", "마이너",
+                     "승부조작", "돔구장", "등판", "타격", "투구", "억원", "억 ", "프로", "유니폼"]
 
-    - 제목에 야구 단어가 있으면 야구 기사
-    - 제목엔 없고 소개글에만 있으면: 소개글에 확실한 야구 단어 + 제목에 구단명이나 이동·인사 단어가 있어야 함
-    - 경제·산업 브리핑 머리말이 붙은 기사는 제목에 야구 단어가 없으면 제외
+_SURNAMES = set("김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민진나지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모")
+_JOSA = re.compile(r"(은|는|이|가|을|를|의|에|도|와|과|로|만)$")
+
+
+def player_names(titles: list[str]) -> set[str]:
+    """언론사에서 직접 모은 야구 기사 제목에 2번 이상 나온 세 글자 이름(성씨로 시작)을 선수·감독 이름으로 본다."""
+    from collections import Counter
+    cnt: Counter = Counter()
+    for t in titles:
+        seen = set()
+        for w in re.findall(r"[가-힣]{3,4}", t):
+            w = _JOSA.sub("", w) if len(w) == 4 else w
+            if len(w) == 3 and w[0] in _SURNAMES:
+                seen.add(w)
+        cnt.update(seen)
+    return {w for w, c in cnt.items() if c >= 2}
+
+
+def is_baseball_strict(title: str, summary: str | None = "", source: str | None = None,
+                       names: set[str] | None = None) -> bool:
+    """네이버 검색 결과용. 회사 이름이 구단명과 같은 경제 기사, 묶음 브리핑, 야구를 스쳐 언급한 기사를 거른다.
+
+    1) 제목에 야구 단어가 있으면 받음
+    2) 경제·산업 브리핑 머리말, 다른 종목 단어가 제목에 있으면 버림
+    3) 그 밖에는 소개글에 확실한 야구 단어가 있고, 아래 중 하나가 맞아야 받음
+       - 스포츠 전문 매체 기사 / 제목에 구단명(계열사 이름 제외) / 제목에 아는 선수 이름 / 제목에 스포츠 단어
     """
     if any(w in title for w in NOT_BASEBALL):
         return False
     if any(w in title for w in BASEBALL_WORDS) or ("FA" in title and "억" in title):
         return True
-    if DIGEST.search(title):
+    if DIGEST.search(title) or any(w in title for w in OTHER_SPORTS) or re.search(r"FC|K리그|NBA|이스포츠", title):
         return False
-    strong_in_summary = any(w in (summary or "") for w in STRONG_WORDS)
-    title_teams = [t for t in find_teams(CORP.sub("", title), "") if t != "국가대표"]
-    return strong_in_summary and (bool(title_teams) or any(w in title for w in MOVE_WORDS))
+    if not any(w in (summary or "") for w in STRONG_WORDS):
+        return False
+    if source in SPORTS_OUTLETS:
+        return True
+    plain = CORP.sub("", title)
+    if [t for t in find_teams(plain, "") if t != "국가대표"]:
+        return True
+    if names and any(n in title for n in names):
+        return True
+    return any(w in plain for w in SPORT_TITLE_WORDS)
 
 
 def is_baseball(title: str, summary: str | None = "") -> bool:

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from classify import is_baseball_strict  # noqa: E402
+from classify import is_baseball_strict, player_names  # noqa: E402
 from collect import Store, strip_tail_date  # noqa: E402
 from report import get  # noqa: E402
 
@@ -22,7 +22,9 @@ KEEP = {"포스팅 후보", "작성 예정", "작성 중", "발행 완료"}
 def main() -> int:
     store = Store()
     arts = get("articles?select=id,title,summary,source,post_status&channel_id=eq.naver_search")
-    noise = [a for a in arts if not is_baseball_strict(a["title"], a["summary"]) and a["post_status"] not in KEEP]
+    names = player_names([r["title"] for r in get("articles?select=title&channel_id=neq.naver_search")])
+    noise = [a for a in arts
+             if not is_baseball_strict(a["title"], a["summary"], a["source"], names) and a["post_status"] not in KEEP]
     print(f"네이버 검색 기사 {len(arts)}건 중 삭제 후보 {len(noise)}건")
     for a in noise:
         print(" -", a["id"], a["title"][:70], f"({a['source']})")

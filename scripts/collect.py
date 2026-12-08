@@ -23,7 +23,7 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from classify import classify, is_baseball, is_baseball_strict  # noqa: E402
+from classify import classify, is_baseball, is_baseball_strict, player_names  # noqa: E402
 from test_channels import UA, fetch, robots_allows  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,7 +111,7 @@ def make_row(src: dict, url: str, title: str, summary: str = "", author: str | N
     if len(title) < 6:
         return None
     if src["type"] == "naver":
-        if not is_baseball_strict(title, summary):
+        if not is_baseball_strict(title, summary, source_name, src.get("_names")):
             return None
     elif src.get("filter_baseball", src["type"] == "rss") and not is_baseball(title, summary):
         return None
@@ -336,6 +336,16 @@ def main() -> int:
          "url": (s.get("urls") or [None])[0], "enabled": s.get("enabled", True)}
         for s in cfg["sources"]
     ])
+    # 네이버 검색 거르기에 쓸 선수 이름: 언론사에서 직접 모은 최근 기사 제목에서 뽑는다
+    try:
+        recent = store._req("GET", "articles?select=title&channel_id=neq.naver_search&order=id.desc&limit=3000").json()
+        names = player_names([r["title"] for r in recent])
+    except Exception as e:  # noqa: BLE001 — 이름 목록이 없어도 수집은 계속
+        print("선수 이름 목록 실패:", e)
+        names = set()
+    for s in sources:
+        if s["type"] == "naver":
+            s["_names"] = names
     logs = [run_source(store, s) for s in sources]
     total_new = sum(l["new_count"] for l in logs)
     failed = [l["channel_id"] for l in logs if l["status"] != "성공"]
