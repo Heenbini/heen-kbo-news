@@ -28,6 +28,7 @@ export default guarded(async (req, res) => {
     if (q.team) f.push(`teams=cs.{${safeText(q.team, 10)}}`);
     if (q.source) f.push(`source=eq.${encodeURIComponent(safeText(q.source, 40))}`);
     if (q.important === "1") f.push("importance=eq.2");
+    if (q.nophoto === "1") f.push(`category=neq.${encodeURIComponent("포토")}`);
     if (q.unread === "1") f.push(`post_status=eq.${encodeURIComponent("미확인")}`);
     if (q.fav === "1") f.push("is_favorite=is.true");
     if (q.status && STATUSES.includes(q.status)) f.push(`post_status=eq.${encodeURIComponent(q.status)}`);

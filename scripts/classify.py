@@ -34,7 +34,7 @@ CATEGORIES = [
     ("트레이드", ["트레이드"]),
     ("감독·코치", ["감독 선임", "신임 감독", "사령탑", "코치", "감독 교체", "경질", "코칭스태프"]),
     ("외국인·아시아쿼터", ["외국인", "외인", "아시아쿼터", "AQ"]),
-    ("FA·계약", ["FA", "다년계약", "비FA", "재계약", "계약", "연봉", "영입", "방출", "보류", "은퇴"]),
+    ("FA·계약", ["FA", "다년계약", "비FA", "재계약", "계약", "잔류", "연봉", "영입", "방출", "보류", "은퇴"]),
     ("국가대표", NATIONAL),
     ("부상·재활", ["부상", "수술", "재활", "검진", "이탈"]),
     ("훈련·캠프", ["캠프", "마무리캠프", "전지훈련", "훈련"]),
@@ -100,8 +100,17 @@ def find_teams(title: str, summary: str | None = "") -> list[str]:
     return found
 
 
+PHOTO = re.compile(r"\[(포토|사진|화보|포토S|SS포토|스경포토|MK포토|엑's 숏터뷰)[^\]]*\]|\[포토\]|\[포토|포토\]|\[사진\]")
+
+
+def is_photo(title: str) -> bool:
+    return bool(PHOTO.search(title))
+
+
 def find_category(title: str, summary: str | None = "") -> str:
     t = title  # 분류는 제목 기준이 더 정확함
+    if is_photo(t):
+        return "포토"
     for name, words in CATEGORIES:
         if any(w in t for w in words):
             return name

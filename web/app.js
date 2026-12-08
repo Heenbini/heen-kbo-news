@@ -65,6 +65,7 @@ function params() {
   if (t === "posting") { const s = $("#statusSel").value; s ? p.set("status", s) : p.set("posting", "1"); }
   if (q && !["today", "date"].includes(t)) p.set("days", "60");
   if ($("#unread").checked) p.set("unread", "1");
+  if ($("#nophoto").checked && !p.has("issue")) p.set("nophoto", "1");
   p.set("sort", $("#sort").value);
   p.set("offset", state.offset);
   return p;
@@ -89,7 +90,7 @@ document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("cli
 }));
 let qTimer;
 $("#q").addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.offset = 0; load(); }, 350); });
-["#team", "#source", "#date", "#statusSel", "#sort", "#unread", "#grouped"].forEach((s) =>
+["#team", "#source", "#date", "#statusSel", "#sort", "#unread", "#grouped", "#nophoto"].forEach((s) =>
   $(s).addEventListener("change", () => { state.offset = 0; s === "#grouped" ? render() : load(); }));
 $("#moreBtn").addEventListener("click", () => { state.offset += 150; load(true); });
 $("#refreshBtn").addEventListener("click", () => (state.tab === "status" ? loadStatus() : load()));

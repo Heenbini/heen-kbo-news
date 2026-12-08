@@ -158,7 +158,8 @@ def collect_html(src: dict) -> tuple[list[dict], int]:
             if pattern.search(a["href"]):
                 full = urljoin(resp.url, a["href"])
                 text = a.get_text(" ", strip=True)
-                if len(text) > len(best.get(full, "")):
+                # 같은 기사 링크가 여러 개면(제목/요약/사진) 가장 짧은 '제목다운' 글자를 고른다
+                if len(text) >= 8 and (full not in best or len(text) < len(best[full])):
                     best[full] = text
         for link, text in best.items():
             n = normalize_url(link)
@@ -243,6 +244,12 @@ def enrich_from_page(url: str) -> dict:
         return {}
     soup = BeautifulSoup(resp.text[:200_000], "html.parser")
     out: dict = {}
+    og = soup.find("meta", attrs={"property": "og:title"})
+    if og and og.get("content"):
+        title = re.sub(r"\s*[-|:]\s*(스포츠서울|스포티비뉴스|SPOTV NEWS|OSEN|엑스포츠뉴스|스타뉴스|연합뉴스|스포츠조선|.{2,8}뉴스)\s*$", "",
+                       og["content"].strip())
+        if len(title) >= 6:
+            out["title"] = title[:200]
     for name in META_TIME:
         tag = soup.find("meta", attrs={"property": name}) or soup.find("meta", attrs={"name": name})
         if tag and tag.get("content"):
@@ -285,6 +292,8 @@ def run_source(store: Store, src: dict) -> dict:
             for art in inserted[:MAX_DETAIL_FETCH]:
                 try:
                     extra = enrich_from_page(art["url"])
+                    if extra.get("title"):
+                        extra.update(classify(extra["title"]))  # 바로잡은 제목으로 다시 분류
                     if extra:
                         store.patch_article(art["id"], extra)
                 except Exception:  # noqa: BLE001 — 보완 실패는 수집 실패로 보지 않음
