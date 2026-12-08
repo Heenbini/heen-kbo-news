@@ -97,9 +97,17 @@ def iso(dt: datetime | None) -> str | None:
     return dt.astimezone(timezone.utc).isoformat() if dt else None
 
 
+TAIL_DATE = re.compile(r"\s*(입력|수정|기사입력)?\s*:?\s*\d{4}[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2}\.?\s*(오전|오후)?\s*\d{1,2}:\d{2}(:\d{2})?\s*$")
+
+
+def strip_tail_date(title: str) -> str:
+    """목록 페이지에서 제목 끝에 붙어 오는 '2026.12.08 11:23' 같은 시각을 뗀다."""
+    return TAIL_DATE.sub("", title).strip()
+
+
 def make_row(src: dict, url: str, title: str, summary: str = "", author: str | None = None,
              published: datetime | None = None, source_name: str | None = None) -> dict | None:
-    title = clean(title, 200)
+    title = strip_tail_date(clean(title, 200))
     if len(title) < 6:
         return None
     if src["type"] == "naver":
@@ -248,6 +256,7 @@ def enrich_from_page(url: str) -> dict:
     if og and og.get("content"):
         title = re.sub(r"\s*[-|:]\s*(스포츠서울|스포티비뉴스|SPOTV NEWS|OSEN|엑스포츠뉴스|스타뉴스|연합뉴스|스포츠조선|.{2,8}뉴스)\s*$", "",
                        og["content"].strip())
+        title = strip_tail_date(title)
         if len(title) >= 6:
             out["title"] = title[:200]
     for name in META_TIME:

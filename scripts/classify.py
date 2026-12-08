@@ -66,11 +66,36 @@ OTHER_SPORTS = [
 ]
 
 
+# 소개글에만 있을 때도 믿을 수 있는 야구 단어 (선발·세이브·타자 같은 말은 일반 기사에도 흔해서 제외)
+STRONG_WORDS = [
+    "야구", "KBO", "이글스", "트윈스", "위즈", "라이온즈", "베어스", "랜더스", "자이언츠", "다이노스",
+    "타이거즈", "히어로즈", "퓨처스", "한국시리즈", "골든글러브", "메이저리그", "MLB", "WBSC", "프리미어12",
+]
+# 제목에 있으면 야구 선수 이동·인사 기사일 가능성이 큰 말 (소개글의 야구 단어와 함께 있을 때만 인정)
+MOVE_WORDS = ["FA", "잔류", "계약", "영입", "방출", "트레이드", "감독", "코치", "은퇴", "연봉", "외국인", "아시아쿼터"]
+# 경제·산업 묶음 기사 머리말: [산업 브리핑], [경제브리핑], [증시] 등
+DIGEST = re.compile(r"[\[【<]\s*[^\]】>]*(브리핑|경제|산업|증시|증권|마켓|부동산|유통|재계|금융|IT|게임|이슈 ?종합|오늘의)[^\]】>]*[\]】>]")
+# 구단 모기업 계열사 이름 (예: LG전자, 롯데이노베이트) — 구단명으로 치지 않음
+CORP = re.compile(r"(한화|LG|KT|kt|삼성|두산|SSG|롯데|NC|기아|KIA|키움)\s?(전자|화학|유플러스|생활건강|디스플레이|이노텍|에너지|그룹|증권|건설|물산|생명|화재|카드|중공업|바이오|제약|이노베이트|웰스토리|푸드|칠성|마트|백화점|쇼핑|하이마트|캐피탈|에어로스페이스|오션|솔루션|시스템|SDI|SDS|중앙연구소|글로벌|엔씨|소프트|모비스|자동차|스틸|케미칼|정보통신|텔레콤|은행|손해보험|이마트|닷컴|ENM|씨엔씨|건설부문)")
+NOT_BASEBALL = ["e스포츠", "LCK", "롤드컵", "증권", "그룹 회장", "OTT", "주가", "실적", "공시"]
+
+
 def is_baseball_strict(title: str, summary: str | None = "") -> bool:
-    """검색 결과용: 롯데·키움 같은 기업 뉴스, e스포츠 등을 거르기 위해 야구 단어를 반드시 요구."""
-    t = text_of(title, summary)
-    hit = any(w in t for w in BASEBALL_WORDS) or ("FA" in title and "억" in title)
-    return hit and not any(w in title for w in ["e스포츠", "LCK", "롤드컵", "증권", "그룹 회장"])
+    """네이버 검색 결과용. 회사 이름이 구단명과 같은 경제 기사, 묶음 브리핑 등을 거른다.
+
+    - 제목에 야구 단어가 있으면 야구 기사
+    - 제목엔 없고 소개글에만 있으면: 소개글에 확실한 야구 단어 + 제목에 구단명이나 이동·인사 단어가 있어야 함
+    - 경제·산업 브리핑 머리말이 붙은 기사는 제목에 야구 단어가 없으면 제외
+    """
+    if any(w in title for w in NOT_BASEBALL):
+        return False
+    if any(w in title for w in BASEBALL_WORDS) or ("FA" in title and "억" in title):
+        return True
+    if DIGEST.search(title):
+        return False
+    strong_in_summary = any(w in (summary or "") for w in STRONG_WORDS)
+    title_teams = [t for t in find_teams(CORP.sub("", title), "") if t != "국가대표"]
+    return strong_in_summary and (bool(title_teams) or any(w in title for w in MOVE_WORDS))
 
 
 def is_baseball(title: str, summary: str | None = "") -> bool:
