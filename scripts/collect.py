@@ -97,7 +97,7 @@ def iso(dt: datetime | None) -> str | None:
     return dt.astimezone(timezone.utc).isoformat() if dt else None
 
 
-TAIL_DATE = re.compile(r"\s*(입력|수정|기사입력)?\s*:?\s*\d{4}[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2}\.?\s*(오전|오후)?\s*\d{1,2}:\d{2}(:\d{2})?\s*$")
+TAIL_DATE = re.compile(r"\s*([가-힣]{2,4}\s?기자\s*[ㆍ·・,]?\s*)?(입력|수정|기사입력)?\s*:?\s*\d{4}[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2}\.?\s*[・·ㆍ|]?\s*(오전|오후)?\s*\d{1,2}:\d{2}(:\d{2})?\s*$")
 
 
 def strip_tail_date(title: str) -> str:
