@@ -28,9 +28,17 @@ def main() -> int:
                             "channel_id": a["channel_id"], **new})
         if a["channel_id"] == "naver_search" and not is_baseball_strict(a["title"], a["summary"]):
             noise.append(a)
-    for i in range(0, len(changed), 200):
-        store._req("POST", "articles?on_conflict=id", json=changed[i:i + 200],
-                   headers={"Prefer": "resolution=merge-duplicates,return=minimal"})
+    # id는 자동번호라 덮어쓸 수 없으므로, 같은 결과끼리 묶어서 PATCH로 갱신
+    import json as _json
+    groups: dict[str, list[int]] = {}
+    for c in changed:
+        key = _json.dumps({f: c[f] for f in FIELDS}, ensure_ascii=False, sort_keys=True)
+        groups.setdefault(key, []).append(c["id"])
+    for key, ids in groups.items():
+        for i in range(0, len(ids), 150):
+            chunk = ",".join(str(x) for x in ids[i:i + 150])
+            store._req("PATCH", f"articles?id=in.({chunk})", json=_json.loads(key),
+                       headers={"Prefer": "return=minimal"})
     lines = [f"# 재분류 결과", "", f"- 전체 {len(arts)}건 중 {len(changed)}건 분류 갱신",
              f"- 야구 아님 의심(네이버 검색분, 삭제하지 않음): {len(noise)}건", ""]
     lines += [f"  - {a['title'][:60]} ({a['source']})" for a in noise[:40]]
