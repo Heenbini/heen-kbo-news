@@ -250,13 +250,6 @@
       "baseball_only": true
     },
     {
-      "id": "disc_sportsseoul",
-      "group": "주소탐색",
-      "name": "스포츠서울 첫 화면 탐색",
-      "type": "discover",
-      "url": "https://www.sportsseoul.com/"
-    },
-    {
       "id": "disc_news1",
       "group": "주소탐색",
       "name": "뉴스1 첫 화면 탐색",
@@ -292,20 +285,12 @@
       "query": "KBO FA 계약"
     },
     {
-      "id": "chosun_rss_bb",
-      "group": "언론사",
-      "name": "스포츠조선 (야구 RSS 후보 index_bb)",
-      "type": "rss",
-      "url": "https://www.sportschosun.com/rss/index_bb.htm",
-      "baseball_only": true
-    },
-    {
       "id": "chosun_rss_bs",
       "group": "언론사",
-      "name": "스포츠조선 (RSS 후보 index_bs)",
+      "name": "스포츠조선 (야구 RSS)",
       "type": "rss",
       "url": "https://www.sportschosun.com/rss/index_bs.htm",
-      "baseball_only": false
+      "baseball_only": true
     },
     {
       "id": "spotv_list_kbo",
@@ -322,6 +307,21 @@
       "type": "html",
       "url": "https://www.sportsseoul.com/sports/baseball",
       "article_pattern": "sportsseoul\\.com/(news|sports|article)/[^\"' ]*\\d{5,}|^/(news|sports|article)/[^\"' ]*\\d{5,}"
+    },
+    {
+      "id": "news1_sitemap_gnews",
+      "group": "언론사",
+      "name": "뉴스1 (검색엔진용 기사목록 중 야구)",
+      "type": "sitemap",
+      "url": "https://www.news1.kr/api/feeds/google-news/",
+      "article_pattern": "/sports/(baseball|overseas-baseball)/\\d+"
+    },
+    {
+      "id": "news1_sitemap_all",
+      "group": "언론사",
+      "name": "뉴스1 (검색엔진용 기사목록 전체)",
+      "type": "sitemap",
+      "url": "https://www.news1.kr/api/feeds/google-news/"
     }
   ]
 }
