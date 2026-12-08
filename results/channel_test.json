@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-08 11:06",
+  "ran_at": "2026-12-08 11:09",
   "results": [
     {
       "id": "yna_rss_sports",
@@ -22,7 +22,7 @@
         "프로야구 삼성, FA 내야수 전병우와 4년 최대 총액 14억원 계약",
         "여자농구 올스타 팬 투표 9일 시작…이이지마 2년 연속 1위 도전"
       ],
-      "seconds": 2.8,
+      "seconds": 3.2,
       "result": "가능"
     },
     {
@@ -34,7 +34,7 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.yna.co.kr/sports/baseball",
-      "bytes": 206189,
+      "bytes": 206217,
       "items": 33,
       "links_matched": 33,
       "samples": [
@@ -42,8 +42,8 @@
         "'대충 봐도 머리에 남는 삼성 라이온즈 상식' 출간",
         "다루빗슈 복귀하면 내년 MLB 일본 선수 역대 최다 19명 활약"
       ],
-      "page_text_chars": 24951,
-      "seconds": 1.4,
+      "page_text_chars": 24958,
+      "seconds": 1.2,
       "result": "가능"
     },
     {
@@ -67,7 +67,7 @@
         "\"유럽도 가능\"…K리그 명장들이 유망주들에게 전한 진심",
         "프로야구 삼성, 내부 FA 전병우 잡았다…4년 최대 14억원에 계약"
       ],
-      "seconds": 1.5,
+      "seconds": 0.7,
       "result": "가능"
     },
     {
@@ -85,7 +85,7 @@
       "samples": [],
       "page_text_chars": 7602,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 0.4,
+      "seconds": 0.5,
       "result": "내용 없음"
     },
     {
@@ -103,7 +103,7 @@
       "samples": [],
       "page_text_chars": 1549,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 3.2,
+      "seconds": 0.8,
       "result": "내용 없음"
     },
     {
@@ -124,7 +124,7 @@
         "ML 파업인데 못 기다렸을까, 왜 LG는 ‘ERA 4점대, 11패’ 외인 투수와 재계약했을까 [OSEN=한용"
       ],
       "page_text_chars": 5516,
-      "seconds": 2.1,
+      "seconds": 2.9,
       "result": "가능"
     },
     {
@@ -133,10 +133,20 @@
       "name": "스포츠조선 (야구 목록)",
       "type": "html",
       "url": "https://sports.chosun.com/baseball/",
-      "robots": "robots.txt 없음/확인불가",
-      "error": "SSLError: HTTPSConnectionPool(host='sports.chosun.com', port=443): Max retries exceeded with url: /baseball/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certifica",
-      "seconds": 7.9,
-      "result": "접속 실패"
+      "robots": "허용",
+      "http_status": 200,
+      "final_url": "https://www.sportschosun.com/baseball/",
+      "bytes": 95228,
+      "items": 20,
+      "links_matched": 20,
+      "samples": [
+        "KS 우승 찍고 떠난 페덱, KBO·NPB는 발판일 뿐?…美 매체 \"제구력 여전, 빅리그 유턴할 수도\"",
+        "'유혹'에 빠질라... '직장폐쇄'에 오프시즌 도핑마저 중지. 몰래 약물할까",
+        "[공식발표] '내부 단속 끝' 삼성, 원태인 이어 전병우와 4년 14억원 계약…\"삼성 왔을 때만 해도 FA할"
+      ],
+      "page_text_chars": 8473,
+      "seconds": 3.0,
+      "result": "가능"
     },
     {
       "id": "spotv_list_baseball",
@@ -156,7 +166,7 @@
         "삼성 KS 우승 주역 마침내 결혼…국가대표 신부와 2년 열애 끝에 백년가약 \"누구보다 내 생활을 잘 이해하는"
       ],
       "page_text_chars": 8015,
-      "seconds": 1.6,
+      "seconds": 1.8,
       "result": "가능"
     },
     {
@@ -177,7 +187,7 @@
         "'3년 25억 쾅' KIA와 동행 이어가는 베테랑 안방마님…\"너무 홀가분합니다\" [인터뷰] 2026.12.0"
       ],
       "page_text_chars": 2022,
-      "seconds": 1.7,
+      "seconds": 2.0,
       "result": "가능"
     },
     {
@@ -190,7 +200,7 @@
       "http_status": 502,
       "final_url": "https://isplus.com/rss",
       "bytes": 15,
-      "seconds": 1.4,
+      "seconds": 1.7,
       "result": "서버 오류"
     },
     {
@@ -203,7 +213,7 @@
       "http_status": 502,
       "final_url": "https://isplus.com/article/list/isp_SC002002000",
       "bytes": 15,
-      "seconds": 0.7,
+      "seconds": 0.8,
       "result": "서버 오류"
     },
     {
@@ -224,7 +234,7 @@
         "\"같이 야구도 해보고 싶다\" 45홈런 MVP 김도영도 바라는 FA 홍창기 KIA행, 출루왕에게 배우고 싶은 "
       ],
       "page_text_chars": 1951,
-      "seconds": 0.5,
+      "seconds": 0.4,
       "result": "가능"
     },
     {
@@ -247,7 +257,7 @@
         "“(박)찬호 형 어려운 타구 잘 잡고 쉬운 타구 실수한다고 하는데…” 김도영의 유격수 롤모델은 황소개구리라고",
         "'운명의 장난인가' 최형우 영입 정확히 1년 뒤 구자욱이 떠났다, KIA 느낀 GG 아이러니 삼성도 느낄까"
       ],
-      "seconds": 4.6,
+      "seconds": 4.7,
       "result": "가능"
     },
     {
@@ -259,18 +269,18 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://sports.khan.co.kr/rss/baseball_korea-baseball",
-      "bytes": 31755,
+      "bytes": 31674,
       "items": 30,
-      "newest": "2026-12-08 11:03",
-      "oldest": "2026-12-05 16:45",
+      "newest": "2026-12-08 11:07",
+      "oldest": "2026-12-06 07:05",
       "fresh": true,
       "has_author": true,
       "samples": [
+        "[공식발표] 시라카와, 내년에도 KIA와 함께…총액 20만 달러에 아시아쿼터 재계약 완료",
         "“너무 아쉬운 시즌” 마친 안현민의 겨울…광주에서, 그다음엔 미국으로",
-        "최형우 100억→구자욱 308억, 10년 만에 3배 폭발한 FA 계약 규모에도 칼 겨누지 못하는 샐러리캡의 ",
-        "[오피셜]전병우, 삼성 남는다…‘4년 14억원’ FA 계약"
+        "최형우 100억→구자욱 308억, 10년 만에 3배 폭발한 FA 계약 규모에도 칼 겨누지 못하는 샐러리캡의 "
       ],
-      "seconds": 2.3,
+      "seconds": 1.1,
       "result": "가능"
     },
     {
@@ -321,7 +331,7 @@
       "samples": [],
       "page_text_chars": 9460,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 2.2,
+      "seconds": 2.9,
       "result": "내용 없음"
     },
     {
@@ -339,7 +349,7 @@
       "samples": [],
       "page_text_chars": 1616,
       "note": "사이트가 빠뜨린 중간 인증서를 보완해서 접속(검증 유지) / 기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 2.5,
+      "seconds": 4.8,
       "result": "내용 없음"
     },
     {
@@ -357,7 +367,7 @@
       "samples": [],
       "page_text_chars": 63,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 2.1,
+      "seconds": 2.2,
       "result": "내용 없음"
     },
     {
@@ -375,7 +385,7 @@
       "samples": [],
       "page_text_chars": 48,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 0.9,
+      "seconds": 0.7,
       "result": "내용 없음"
     },
     {
@@ -388,7 +398,7 @@
       "http_status": 403,
       "final_url": "https://www.doosanbears.com/",
       "bytes": 118,
-      "seconds": 1.1,
+      "seconds": 1.3,
       "result": "접근 거부"
     },
     {
@@ -406,7 +416,7 @@
       "samples": [],
       "page_text_chars": 4847,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 1.4,
+      "seconds": 1.5,
       "result": "내용 없음"
     },
     {
@@ -418,7 +428,7 @@
       "robots": "robots.txt 없음/확인불가",
       "http_status": 403,
       "final_url": "https://www.giantsclub.com/",
-      "bytes": 940,
+      "bytes": 946,
       "seconds": 0.3,
       "result": "접근 거부"
     },
@@ -432,7 +442,7 @@
       "http_status": 403,
       "final_url": "https://www.ncdinos.com/",
       "bytes": 118,
-      "seconds": 1.1,
+      "seconds": 1.3,
       "result": "접근 거부"
     },
     {
@@ -450,7 +460,7 @@
       "samples": [],
       "page_text_chars": 54,
       "note": "기사 링크를 못 찾음 — 자바스크립트로 그리는 페이지이거나 주소/패턴이 틀렸을 수 있음",
-      "seconds": 2.2,
+      "seconds": 2.5,
       "result": "내용 없음"
     },
     {
@@ -460,7 +470,7 @@
       "type": "html",
       "url": "https://www.heroesbaseball.co.kr/",
       "robots": "robots.txt에서 차단",
-      "seconds": 2.4,
+      "seconds": 3.0,
       "result": "사이트 규칙상 차단"
     },
     {
@@ -480,7 +490,7 @@
       "type": "html",
       "url": "https://www.instagram.com/hanwhaeagles_soori/",
       "robots": "robots.txt에서 차단",
-      "seconds": 0.5,
+      "seconds": 0.4,
       "result": "사이트 규칙상 차단"
     },
     {
@@ -512,7 +522,7 @@
       "robots": "허용",
       "http_status": 200,
       "final_url": "https://www.news1.kr/",
-      "bytes": 964730,
+      "bytes": 964811,
       "items": 9,
       "feeds": [
         "(사이트맵) https://www.news1.kr/api/feeds/category/",
@@ -535,7 +545,7 @@
         " → https://www.news1.kr/sports/baseball/6379437",
         "[뉴스1 PICK] '슈퍼스타' 김도영, 일구대상 수상 → https://www.news1.kr/sports/baseball/6378439"
       ],
-      "seconds": 1.6,
+      "seconds": 1.5,
       "result": "탐색 완료"
     },
     {
@@ -548,7 +558,7 @@
       "http_status": 502,
       "final_url": "https://isplus.com/",
       "bytes": 15,
-      "seconds": 0.6,
+      "seconds": 0.8,
       "result": "탐색 실패"
     },
     {
@@ -601,7 +611,7 @@
         "KS 우승 찍고 떠난 페덱, KBO·NPB는 발판일 뿐?…美 매체 \"제구력 여전, 빅리그 유턴할 수도\"",
         "'유혹'에 빠질라... '직장폐쇄'에 오프시즌 도핑마저 중지. 몰래 약물할까"
       ],
-      "seconds": 1.9,
+      "seconds": 2.2,
       "result": "가능"
     },
     {
@@ -643,7 +653,7 @@
         "[스포츠서울 | 김동영 기자] \"56억원이 적나요?\" 프리에이전트(FA) 광풍이 분다. 비FA 다년계약보다 "
       ],
       "page_text_chars": 10091,
-      "seconds": 2.2,
+      "seconds": 2.5,
       "result": "가능"
     },
     {
@@ -651,29 +661,15 @@
       "group": "언론사",
       "name": "뉴스1 (검색엔진용 기사목록 중 야구)",
       "type": "sitemap",
-      "url": "https://www.news1.kr/api/feeds/google-news/",
+      "url": "https://www.news1.kr/api/feeds/google/",
       "robots": "허용",
       "http_status": 200,
-      "final_url": "https://www.news1.kr/api/feeds/google-news",
-      "bytes": 1419,
+      "final_url": "https://www.news1.kr/api/feeds/google",
+      "bytes": 70997,
       "items": 0,
-      "note": "사이트맵 묶음 — 하위 16개: https://www.news1.kr/api/feeds/google/, https://www.news1.kr/api/feeds/google?category_id=1, https://www.news1.kr/api/feeds/google?category_id=7, https://www.news1.kr/api/feeds/google?category_id=13",
-      "seconds": 0.6,
-      "result": "내용 없음"
-    },
-    {
-      "id": "news1_sitemap_all",
-      "group": "언론사",
-      "name": "뉴스1 (검색엔진용 기사목록 전체)",
-      "type": "sitemap",
-      "url": "https://www.news1.kr/api/feeds/google-news/",
-      "robots": "허용",
-      "http_status": 200,
-      "final_url": "https://www.news1.kr/api/feeds/google-news",
-      "bytes": 1419,
-      "items": 0,
-      "note": "사이트맵 묶음 — 하위 16개: https://www.news1.kr/api/feeds/google/, https://www.news1.kr/api/feeds/google?category_id=1, https://www.news1.kr/api/feeds/google?category_id=7, https://www.news1.kr/api/feeds/google?category_id=13",
-      "seconds": 0.6,
+      "samples": [],
+      "has_titles": false,
+      "seconds": 0.5,
       "result": "내용 없음"
     }
   ]
