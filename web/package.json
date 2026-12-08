@@ -1,0 +1,6 @@
+{
+  "name": "kbo-news-web",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
