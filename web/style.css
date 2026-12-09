@@ -248,3 +248,14 @@ body.picking .wrap { padding-bottom: 96px; }
   .title, .issue h3 { font-size: 16px; line-height: 24px; }
   #collectBtn { padding: 4px 10px; font-size: 14px; }
 }
+
+/* ---------- 포스팅 탭: 추천 / 발행 완료 */
+.seg { display: inline-flex; align-self: flex-start; width: fit-content; background: var(--layer); border-radius: var(--r-pill); padding: 3px; gap: 2px; margin-bottom: var(--s-sm); }
+.seg[hidden] { display: none; }
+.seg button { border: 0; background: none; height: 34px; padding: 0 16px; border-radius: var(--r-pill); font-size: 14px; font-weight: 500; color: var(--muted); }
+.seg button.on { background: var(--canvas); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.move, .copy { white-space: nowrap; flex-shrink: 0; }
+.move { border: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary-text); height: 28px; padding: 0 10px;
+  border-radius: var(--r-pill); font-size: 13px; font-weight: 600; transition: transform .08s ease; }
+.move:active { transform: scale(.94); }
+.leaving { opacity: 0; transform: translateX(24px); transition: opacity .25s ease, transform .25s ease; }

@@ -17,7 +17,10 @@ function logo(team, cls = "lg") {
   return img;
 }
 const $ = (s) => document.querySelector(s);
-const state = { tab: "today", team: "", offset: 0, data: { articles: [], issues: {} } };
+const state = { tab: "today", team: "", seg: "todo", offset: 0, data: { articles: [], issues: {} } };
+// 화면에 보이는 상태 이름 (저장 값은 그대로)
+const LABEL = { "미확인": "상태: 새 기사", "포스팅 후보": "포스팅 추천" };
+const TODO = ["포스팅 후보", "작성 예정", "작성 중"];
 
 // ------------------------------------------------------------------ 도우미
 async function copyText(text) {
@@ -94,7 +97,7 @@ function params() {
   if (t === "source") { p.set("source", $("#source").value); p.set("days", "7"); }
   if (t === "date") p.set("date", $("#date").value || todayKST());
   if (t === "fav") p.set("fav", "1");
-  if (t === "posting") { const s = $("#statusSel").value; s ? p.set("status", s) : p.set("posting", "1"); }
+  if (t === "posting") p.set("posting", state.seg);
   if (q && !["today", "date"].includes(t)) p.set("days", "60");
   if ($("#unread").checked) p.set("unread", "1");
   if ($("#nophoto").checked) p.set("nophoto", "1");
@@ -108,7 +111,7 @@ function syncFilterVisibility() {
   $("#teamChips").hidden = t !== "kbo";
   $("#source").hidden = t !== "source";
   $("#date").hidden = t !== "date";
-  $("#statusSel").hidden = t !== "posting";
+  $("#postSeg").hidden = t !== "posting";
   $("#impHelp").hidden = t !== "important";
   const isStatus = t === "status";
   $("#filters").hidden = isStatus; $("#bulkBar").hidden = isStatus; $("#list").hidden = isStatus;
@@ -137,7 +140,7 @@ document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("cli
 }));
 let qTimer;
 $("#q").addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.offset = 0; load(); }, 350); });
-["#source", "#date", "#statusSel", "#sort", "#unread", "#nophoto"].forEach((s) =>
+["#source", "#date", "#sort", "#unread", "#nophoto"].forEach((s) =>
   $(s).addEventListener("change", () => { state.offset = 0; load(); }));
 $("#grouped").addEventListener("change", render);
 $("#moreBtn").addEventListener("click", () => { state.offset += 150; load(true); });
@@ -179,10 +182,31 @@ function badges(a, extraFirst) {
 
 function statusSelect(current, onChange) {
   const sel = el("select");
-  for (const s of STATUSES) sel.append(new Option(s === "미확인" ? "상태: 새 기사" : s, s, false, s === current));
+  for (const s of STATUSES) sel.append(new Option(LABEL[s] || s, s, false, s === current));
   sel.classList.toggle("set", !["미확인", "확인 완료"].includes(current));
   sel.addEventListener("change", () => { sel.classList.toggle("set", !["미확인", "확인 완료"].includes(sel.value)); onChange(sel.value); });
   return sel;
+}
+
+// 포스팅 탭에서만: 추천 ↔ 발행 완료 바로 옮기기
+function moveButton(kind, obj, node) {
+  if (state.tab !== "posting") return null;
+  const toDone = state.seg === "todo";
+  const b = el("button", "move", toDone ? "완료 ▸" : "◂ 추천");
+  b.title = toDone ? "발행 완료로 옮기기" : "포스팅 추천으로 되돌리기";
+  b.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    const status = toDone ? "발행 완료" : "포스팅 후보";
+    try {
+      await api("/api/update", { method: "POST", body: { kind, id: obj.id, post_status: status } });
+      obj.post_status = status;
+      if (kind === "issue") state.data.articles.filter((x) => x.issue_id === obj.id).forEach((x) => (x.post_status = status));
+      node.classList.add("leaving");
+      setTimeout(() => { node.remove(); updateCount(); }, 250);
+      toast(toDone ? "발행 완료로 옮겼어요. '발행 완료'에서 블로그 글 주소를 넣을 수 있어요." : "포스팅 추천으로 되돌렸어요");
+    } catch (err) { alertErr(err); }
+  });
+  return b;
 }
 
 function blogRow(kind, obj) {
@@ -223,6 +247,7 @@ function articleCard(a, { issue = null, compact = false } = {}) {
   const blog = blogRow("article", a);
   foot.append(pickButton(card, `a:${a.id}`));
   foot.append(statusSelect(a.post_status, (v) => setStatus("article", a, v, card, blog)));
+  if (!issue) { const mv = moveButton("article", a, card); if (mv) foot.append(mv); }
   const star = el("button", `star${a.is_favorite ? " on" : ""}`, a.is_favorite ? "★" : "☆");
   star.title = "즐겨찾기";
   star.addEventListener("click", async () => {
@@ -230,12 +255,12 @@ function articleCard(a, { issue = null, compact = false } = {}) {
     star.textContent = a.is_favorite ? "★" : "☆"; star.classList.toggle("on", a.is_favorite);
     await api("/api/update", { method: "POST", body: { kind: "article", id: a.id, is_favorite: a.is_favorite } }).catch(alertErr);
   });
-  const copy = el("button", "copy", "링크 복사");
+  const copy = el("button", "copy", "링크");
   copy.title = "기사 주소 복사";
   copy.addEventListener("click", async () => {
     const ok = await copyText(a.url);
     toast(ok ? "링크를 복사했어요" : "복사하지 못했어요. 제목을 길게 눌러 복사해 주세요.");
-    if (ok) { copy.textContent = "복사됨"; setTimeout(() => (copy.textContent = "링크 복사"), 1500); }
+    if (ok) { copy.textContent = "복사됨"; setTimeout(() => (copy.textContent = "링크"), 1500); }
   });
   foot.append(copy, star);
   card.append(foot, blog);
@@ -250,7 +275,7 @@ async function setStatus(kind, obj, status, node, blog) {
     if (node) node.classList.toggle("read", status !== "미확인");
     if (blog) blog.hidden = status !== "발행 완료";
     if (kind === "issue") state.data.articles.filter((x) => x.issue_id === obj.id).forEach((x) => (x.post_status = status));
-    toast(`'${status}'(으)로 바꿨어요`);
+    toast(`'${LABEL[status] || status}'(으)로 바꿨어요`);
     updateCount();
   } catch (e) { alertErr(e); }
 }
@@ -273,6 +298,7 @@ function issueBlock(issue, members) {
   const blog = blogRow("issue", issue);
   foot.append(pickButton(box, `i:${issue.id}`));
   foot.append(statusSelect(issue.post_status, (v) => setStatus("issue", issue, v, null, blog)));
+  const mv = moveButton("issue", issue, box); if (mv) foot.append(mv);
   const tog = el("button", "toggle", `▸ 기사 ${issue.count}건`);
   foot.append(tog);
   box.append(foot, blog);
@@ -416,6 +442,18 @@ async function hidePicked(status) {
   } catch (e) { alertErr(e); }
 }
 $("#pickHide").addEventListener("click", () => hidePicked("숨김"));
+$("#pickLinks").addEventListener("click", async () => {
+  closeMenu();
+  try {
+    const arts = await pickedArticles();
+    const text = arts.map((a) => `- ${a.title} (${a.source})\n  ${a.url}`).join("\n");
+    toast((await copyText(text)) ? `${arts.length}건의 제목과 링크를 복사했어요` : "복사하지 못했어요");
+  } catch (e) { alertErr(e); }
+});
+document.querySelectorAll("#postSeg button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("#postSeg button").forEach((x) => x.classList.toggle("on", x === b));
+  state.seg = b.dataset.seg; state.offset = 0; load();
+}));
 $("#pickReport").addEventListener("click", () => hidePicked("관련 없음"));
 
 // 제목을 눌러 원문을 열면 그 기사만 읽음
@@ -548,7 +586,6 @@ function decorateTabs() {
 function init() {
   decorateTabs();
   $("#date").value = todayKST();
-  $("#statusSel").replaceChildren(new Option("포스팅 진행 중 전체", ""), ...STATUSES.slice(2).map((s) => new Option(s, s)));
   buildTeamChips();
   syncFilterVisibility();
   loadHeader();

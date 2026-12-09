@@ -36,9 +36,12 @@ export default guarded(async (req, res) => {
     if (q.unread === "1") f.push(`post_status=eq.${encodeURIComponent("미확인")}`);
     if (q.fav === "1") f.push("is_favorite=is.true");
     if (q.status && STATUSES.includes(q.status)) f.push(`post_status=eq.${encodeURIComponent(q.status)}`);
-    if (q.posting === "1") {
-      const st = ["포스팅 후보", "작성 예정", "작성 중", "발행 완료"].map(encodeURIComponent).join(",");
-      f.push(`post_status=in.(${st})`);
+    // 포스팅 탭: todo = 추천·진행 중(포스팅 후보·작성 예정·작성 중), done = 발행 완료
+    if (q.posting) {
+      const st = q.posting === "done" ? ["발행 완료"]
+        : q.posting === "todo" ? ["포스팅 후보", "작성 예정", "작성 중"]
+        : ["포스팅 후보", "작성 예정", "작성 중", "발행 완료"];
+      f.push(`post_status=in.(${st.map(encodeURIComponent).join(",")})`);
     }
     if (q.q) {
       const t = encodeURIComponent(safeText(q.q));

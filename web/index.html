@@ -67,7 +67,10 @@
         <div class="team-chips" id="teamChips" hidden></div>
         <select id="source" hidden></select>
         <input id="date" type="date" hidden>
-        <select id="statusSel" hidden></select>
+        <div class="seg" id="postSeg" hidden>
+          <button data-seg="todo" class="on">포스팅 추천</button>
+          <button data-seg="done">발행 완료</button>
+        </div>
         <div class="opts">
           <select id="sort">
             <option value="latest">최신순</option>
@@ -109,6 +112,7 @@
     <button id="pickRead" class="pb-main" type="button">읽음 표시</button>
     <button id="pickMore" class="pb-sub" type="button" aria-haspopup="menu">더보기 ▾</button>
     <div id="pickMenu" class="pickmenu" role="menu" hidden>
+      <button id="pickLinks" type="button" role="menuitem">링크 모두 복사 <small>제목과 링크를 한 번에 (GPT·Claude에 붙여 넣기용)</small></button>
       <button id="pickUnread" type="button" role="menuitem">새 기사로 되돌리기</button>
       <button id="pickHide" type="button" role="menuitem">숨기기 <small>목록에서 빼기</small></button>
       <button id="pickReport" type="button" role="menuitem" class="danger">관련 없음 신고 <small>야구 기사가 아니에요</small></button>
