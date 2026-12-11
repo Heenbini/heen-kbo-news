@@ -65,6 +65,33 @@ OTHER_SPORTS = [
     "프로미", "페퍼", "정관장", "현대캐피탈", "대한항공", "도로공사", "e스포츠", "LCK", "T1", "젠지",
 ]
 
+# 해외야구(MLB·NPB) 표시: 제목에 이 말이 있으면 '해외' 태그, 국내 구단명이 없으면 '해외야구'로 분류해 해외 탭으로 보냄
+OVERSEAS = [
+    "MLB", "메이저리그", "빅리그", "빅리거", "마이너리그", "윈터미팅", "NPB", "일본프로야구", "일본 프로야구",
+    "다저스", "LAD", "양키스", "메츠", "컵스", "샌프란시스코", "샌디에이고", "시애틀", "텍사스", "토론토", "블루제이스",
+    "보스턴", "레드삭스", "애틀랜타", "휴스턴", "필라델피아", "필리스", "밀워키", "디트로이트", "탬파베이", "볼티모어",
+    "미네소타", "클리블랜드", "가디언스", "피츠버그", "파이리츠", "신시내티", "캔자스시티", "애슬레틱스", "에인절스",
+    "화이트삭스", "애리조나", "콜로라도", "마이애미", "말린스", "워싱턴 내셔널스",
+    "요미우리", "한신", "소프트뱅크", "니혼햄", "지바 롯데", "지바롯데", "라쿠텐", "세이부", "오릭스", "야쿠르트",
+    "주니치", "히로시마", "요코하마", "DeNA",
+    "오타니", "이정후", "김혜성", "김하성", "배지환", "고우석", "야마모토", "사사키", "다루빗슈", "이마나가", "스쿠벌",
+]
+_OVERSEAS_ML = re.compile(r"(?<![A-Za-z])ML(?![A-Za-z])")
+
+# 야구 기사가 아닌 연예·화보·퀴즈·후원 소식 표시 (제목 기준). 언론사 야구 목록 페이지에 섞여 오는 것들
+JUNK = re.compile(
+    r"엑's 이슈|엑's HD포토|♥|비키니|몸매|볼륨|노출|타투|드라마|예능|시청률|퀴즈|정답|비서진|개인정보|유출|"
+    r"장학재단|후원금|기부금|기부금 전달|간추린"
+)
+
+
+def is_overseas(title: str) -> bool:
+    return any(w in title for w in OVERSEAS) or bool(_OVERSEAS_ML.search(title))
+
+
+def is_junk(title: str) -> bool:
+    return bool(JUNK.search(title))
+
 
 # 소개글에만 있을 때도 믿을 수 있는 야구 단어 (선발·세이브·타자 같은 말은 일반 기사에도 흔해서 제외)
 STRONG_WORDS = [
@@ -108,6 +135,24 @@ def player_names(titles: list[str]) -> set[str]:
     return {w for w, c in cnt.items() if c >= 2}
 
 
+LIST_EXTRA_WORDS = ["글러브", "타구", "일구회", "일본전", "포수", "투수", "타자", "내야수", "외야수", "불펜", "마운드"]
+
+
+def is_baseball_list(title: str, names: set[str] | None = None) -> bool:
+    """언론사 '야구' 목록 페이지에서 가져온 기사용. 목록 옆 '많이 본 뉴스' 등에 섞인 사회·연예 기사를 거른다.
+
+    연예·화보·퀴즈·후원 소식이면 제외. 그 밖에는 제목에 야구 단어·구단명·아는 선수 이름·스포츠 단어·해외야구 단어 중
+    하나라도 있어야 받는다.
+    """
+    if is_junk(title):
+        return False
+    if is_baseball(title, "") or is_overseas(title):
+        return True
+    if names and any(n in title for n in names):
+        return True
+    return any(w in title for w in SPORT_TITLE_WORDS + LIST_EXTRA_WORDS)
+
+
 def is_baseball_strict(title: str, summary: str | None = "", source: str | None = None,
                        names: set[str] | None = None) -> bool:
     """네이버 검색 결과용. 회사 이름이 구단명과 같은 경제 기사, 묶음 브리핑, 야구를 스쳐 언급한 기사를 거른다.
@@ -117,9 +162,9 @@ def is_baseball_strict(title: str, summary: str | None = "", source: str | None 
     3) 그 밖에는 소개글에 확실한 야구 단어가 있고, 아래 중 하나가 맞아야 받음
        - 스포츠 전문 매체 기사 / 제목에 구단명(계열사 이름 제외) / 제목에 아는 선수 이름 / 제목에 스포츠 단어
     """
-    if any(w in title for w in NOT_BASEBALL):
+    if any(w in title for w in NOT_BASEBALL) or is_junk(title):
         return False
-    if any(w in title for w in BASEBALL_WORDS) or ("FA" in title and "억" in title):
+    if any(w in title for w in BASEBALL_WORDS) or ("FA" in title and "억" in title) or is_overseas(title):
         return True
     if DIGEST.search(title) or any(w in title for w in OTHER_SPORTS) or re.search(r"FC|K리그|NBA|이스포츠", title):
         return False
@@ -146,7 +191,9 @@ def is_baseball(title: str, summary: str | None = "") -> bool:
 
 def find_teams(title: str, summary: str | None = "") -> list[str]:
     t = text_of(title, summary)
-    t = t.replace("샌프란시스코 자이언츠", "").replace("요미우리 자이언츠", "")
+    for w in ("샌프란시스코 자이언츠", "요미우리 자이언츠", "지바 롯데", "지바롯데", "한신 타이거스", "세이부 라이온즈",
+              "LA 에인절스", "텍사스 레인저스", "디트로이트 타이거스"):
+        t = t.replace(w, "")
     found = []
     for team, words in TEAMS.items():
         for w in words:
@@ -209,9 +256,17 @@ def importance(title: str, summary: str | None, teams: list[str]) -> tuple[int, 
 def classify(title: str, summary: str | None = "") -> dict:
     teams = find_teams(title, summary)
     level, tags = importance(title, summary, teams)
+    category = find_category(title, summary)
+    if is_overseas(title):
+        kbo_in_title = [x for x in find_teams(title, "") if x != "국가대표"]
+        if "해외" not in teams:
+            teams = teams + ["해외"]
+        if not kbo_in_title and "KBO" not in title and category != "포토":
+            category = "해외야구"
+            level, tags = (0, [])  # 해외 소식은 국내 '중요' 기준에서 뺌
     return {
         "teams": teams,
-        "category": find_category(title, summary),
+        "category": category,
         "nature": find_nature(title),
         "importance": level,
         "important_tags": tags,

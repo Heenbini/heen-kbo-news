@@ -94,6 +94,9 @@ function params() {
   if (t === "important") { p.set("important", "1"); p.set("days", "7"); }
   if (t === "kbo") { if (state.team) p.set("team", state.team); p.set("days", state.team ? "7" : "2"); }
   if (t === "national") { p.set("team", "국가대표"); p.set("days", "30"); }
+  if (t === "overseas") { p.set("team", "해외"); p.set("days", "7"); }
+  // MLB·NPB 소식(국내 구단 언급 없는 것)은 해외 탭에서만 보이게
+  if (["today", "hanwha", "important", "kbo", "national"].includes(t)) p.set("nooverseas", "1");
   if (t === "source") { p.set("source", $("#source").value); p.set("days", "7"); }
   if (t === "date") p.set("date", $("#date").value || todayKST());
   if (t === "fav") p.set("fav", "1");
@@ -176,7 +179,7 @@ function badges(a, extraFirst) {
     s.append(document.createTextNode(t));
     box.append(s);
   }
-  if (a.category && !["기타", "FA·계약", "국가대표"].includes(a.category)) box.append(el("span", "b", a.category));
+  if (a.category && !["기타", "FA·계약", "국가대표", "해외야구"].includes(a.category)) box.append(el("span", "b", a.category));
   return box;
 }
 

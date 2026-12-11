@@ -23,7 +23,7 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from classify import classify, is_baseball, is_baseball_strict, player_names  # noqa: E402
+from classify import classify, is_baseball, is_baseball_list, is_baseball_strict, is_junk, player_names  # noqa: E402
 from test_channels import UA, fetch, robots_allows  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -113,7 +113,13 @@ def make_row(src: dict, url: str, title: str, summary: str = "", author: str | N
     if src["type"] == "naver":
         if not is_baseball_strict(title, summary, source_name, src.get("_names")):
             return None
+    elif src["type"] == "html":
+        # 야구 목록 페이지에도 '많이 본 뉴스' 같은 사회·연예 기사 링크가 섞여 있어 제목으로 한 번 더 거른다
+        if not is_baseball_list(title, src.get("_names")):
+            return None
     elif src.get("filter_baseball", src["type"] == "rss") and not is_baseball(title, summary):
+        return None
+    if is_junk(title):  # 연예·화보·퀴즈·후원 소식은 어느 채널이든 제외
         return None
     info = classify(title, summary)
     return {
@@ -344,8 +350,7 @@ def main() -> int:
         print("선수 이름 목록 실패:", e)
         names = set()
     for s in sources:
-        if s["type"] == "naver":
-            s["_names"] = names
+        s["_names"] = names
     logs = [run_source(store, s) for s in sources]
     total_new = sum(l["new_count"] for l in logs)
     failed = [l["channel_id"] for l in logs if l["status"] != "성공"]
